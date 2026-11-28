@@ -27,6 +27,8 @@ The pass-through needs whatever the endpoint requires (Graph names the missing p
 - `tools/capture_office365.py` captures live responses through an installed copy of the connector on a FortiSOAR box
   (`capture`) and checks the fixtures for real tenant strings (`sanitize-check`).
 - `tools/live_runs.py` runs the playbook branches on the box.
+- `tools/live_sweep.py` runs every operation (`ops`), the playbook branches (`none`, `mail`, `triage`) and records the
+  result in `docs/live-record.json` (sanitised, no timestamps). `mail` sends the EICAR and GTUBE test messages to a lab mailbox.
 - `playbooks/playbooks.yaml` is the source; `python3 playbooks/build.py` compiles `playbooks.json`.
 - `scripts/package.sh` builds the `.tgz` bundle.
 - `reference/stock-1.0.0/` is the 1.1.0 connector, read-only, for comparison.

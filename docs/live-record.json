@@ -1,0 +1,58 @@
+{
+  "connector": "microsoft-defender-office-365-v2",
+  "version": "2.0.0",
+  "ops": [
+    {
+      "op": "health_check",
+      "version": "2.0.0",
+      "status": "pass"
+    },
+    {
+      "op": "list_alert_choices",
+      "version": "2.0.0",
+      "status": "pass"
+    },
+    {
+      "op": "list_alerts",
+      "version": "2.0.0",
+      "status": "pass"
+    },
+    {
+      "op": "get_alert",
+      "version": "2.0.0",
+      "status": "pass"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "2.0.0",
+      "status": "pass"
+    },
+    {
+      "op": "update_alert",
+      "version": "2.0.0",
+      "status": "pass"
+    }
+  ],
+  "branches": [
+    {
+      "playbook": "Defender O365 - Office alert triage",
+      "branch": "none",
+      "status": "pass",
+      "run_pk": "499969"
+    },
+    {
+      "playbook": "Defender O365 - Office alert triage",
+      "branch": "acknowledge",
+      "status": "blocked",
+      "run_pk": null,
+      "reason": "the EICAR and GTUBE test messages were accepted by sendMail, and no Office alert appeared in 15 polls at 60 s intervals; the lab tenant produces none from these messages"
+    },
+    {
+      "playbook": "Defender O365 - Office alert triage",
+      "branch": "log",
+      "status": "blocked",
+      "run_pk": null,
+      "reason": "the EICAR and GTUBE test messages were accepted by sendMail, and no Office alert appeared in 15 polls at 60 s intervals; the lab tenant produces none from these messages"
+    }
+  ]
+}
