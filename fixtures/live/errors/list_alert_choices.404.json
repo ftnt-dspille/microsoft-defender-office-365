@@ -1,0 +1,7 @@
+{
+  "operation": "list_alert_choices",
+  "status": 404,
+  "source": "synthetic",
+  "error": "Graph 404 ResourceNotFound: Resource was not found",
+  "note": "the read returns an empty collection for no match; the not-found text is Graph's own"
+}

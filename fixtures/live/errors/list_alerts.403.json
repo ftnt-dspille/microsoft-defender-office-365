@@ -1,0 +1,7 @@
+{
+  "operation": "list_alerts",
+  "status": 403,
+  "source": "synthetic",
+  "error": "Graph 403 Authorization_RequestDenied: Insufficient privileges to complete the operation.",
+  "note": "the app holds the alert role; a 403 on this read cannot be forced in the lab"
+}

@@ -1,0 +1,125 @@
+# Defender for Office 365 v2 use-case playbook (lab).
+#
+# One SOC use case, run live on the lab box with each decision branch exercised. Build with
+# `python3 playbooks/build.py`; do not hand-edit playbooks.json.
+#
+# Delivery: the start step declares module + inputVariables, so values arrive as vars.input.params.<name>
+# when run with top-level body keys (pyfsr run_and_wait(env={...})). Every connector step carries mock_result,
+# the operation's real output shape (tests/test_playbooks.py validates each one against typed/models.py).
+#
+# connectors: microsoft-defender-office-365-v2 (config: the default configuration)
+
+collection: SOC Use Cases - Defender for Office 365 v2 (lab)
+description: >-
+  Office alert triage for the Microsoft Defender for Office 365 connector (2.0.0, Microsoft Graph alerts_v2):
+  list new Office alerts, take the most recent one, and acknowledge it (In Progress, assigned to the
+  analyst) when its severity is high or medium. Otherwise log it for review. With no Office alerts the run
+  ends with an outcome of none.
+visible: true
+tags:
+  - microsoft-defender-office-365-v2
+  - Microsoft
+  - use-case
+playbooks:
+
+- name: "Defender O365 - Office alert triage"
+  description: >-
+    List up to 25 new Defender for Office 365 alerts. For the most recent one, acknowledge it when its
+    severity is high or medium (status In Progress, assigned to the given analyst); otherwise log it for review.
+  is_active: false
+  parameters:
+    analyst: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: Defender O365 - Office alert triage
+    inputVariables:
+      - {name: analyst}
+    next: Find Office Alerts
+
+  - name: Find Office Alerts
+    type: connector
+    connector: microsoft-defender-office-365-v2
+    operation: list_alerts
+    params:
+      service_source: microsoftDefenderForOffice365
+      status: New
+      top: 25
+    mock_result:
+      data:
+        count: 1
+        items:
+          - id: 0a1b2c3d4e-0000-4000-8000-000000000009_1
+            status: new
+            severity: high
+            title: Email messages containing malware removed after delivery
+            serviceSource: microsoftDefenderForOffice365
+            createdDateTime: "2026-11-27T09:00:00Z"
+            assignedTo: null
+            mitreTechniques: []
+            evidence: []
+    next: Any Office Alerts
+
+  - name: Any Office Alerts
+    type: decision
+    conditions:
+      - display: alerts
+        when: "{{ vars.steps.Find_Office_Alerts.data.count | int > 0 }}"
+        next: Set Top Alert
+    default: No Office Alerts
+
+  - name: Set Top Alert
+    type: set_variable
+    vars:
+      alert_id: "{{ vars.steps.Find_Office_Alerts.data['items'][0].id }}"
+      alert_severity: "{{ vars.steps.Find_Office_Alerts.data['items'][0].severity }}"
+    next: Severity Check
+
+  - name: Severity Check
+    type: decision
+    conditions:
+      - display: high or medium
+        when: "{{ vars.alert_severity in ['high', 'medium'] }}"
+        next: Acknowledge Alert
+    default: Log For Review
+
+  - name: Acknowledge Alert
+    type: connector
+    connector: microsoft-defender-office-365-v2
+    operation: update_alert
+    params:
+      alert_id: "{{ vars.alert_id }}"
+      status: In Progress
+      assigned_to: "{{ vars.input.params.analyst }}"
+    mock_result:
+      data:
+        id: 0a1b2c3d4e-0000-4000-8000-000000000009_1
+        status: inProgress
+        severity: high
+        title: Email messages containing malware removed after delivery
+        serviceSource: microsoftDefenderForOffice365
+        assignedTo: analyst@example.test
+    next: Set Acknowledged
+
+  - name: Set Acknowledged
+    type: set_variable
+    vars:
+      triage_outcome: acknowledged
+    next: Done
+
+  - name: Log For Review
+    type: set_variable
+    vars:
+      triage_outcome: logged_for_review
+    next: Done
+
+  - name: No Office Alerts
+    type: set_variable
+    vars:
+      triage_outcome: none
+    next: Done
+
+  - name: Done
+    type: end

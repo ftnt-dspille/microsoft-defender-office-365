@@ -1,0 +1,481 @@
+{
+  "name": "microsoft-defender-office-365-v2",
+  "label": "Microsoft Defender for Office 365 v2",
+  "version": "2.0.0",
+  "description": "Microsoft Defender for Office 365 alerts through Microsoft Graph (security alerts_v2): list alerts filtered by service, status, severity, classification, determination or time; read one alert; update its status, classification, determination or owner; and a pass-through for any Graph call. Application-only (client credentials): the app needs SecurityAlert.Read.All (SecurityAlert.ReadWrite.All to update) with admin consent. Replaces the 1.1.0 connector, which had no typed contract and no pass-through.",
+  "publisher": "Fortinet",
+  "cs_approved": true,
+  "cs_compatible": true,
+  "category": "Email Security",
+  "icon_small_name": "small.png",
+  "icon_large_name": "large.png",
+  "ingestion_supported": true,
+  "ingestion_modes": [
+    "scheduled"
+  ],
+  "configuration": {
+    "fields": [
+      {
+        "name": "tenant_id",
+        "title": "Tenant ID",
+        "type": "text",
+        "required": true,
+        "placeholder": "e.g. contoso.onmicrosoft.com",
+        "description": "Microsoft Entra ID tenant (directory) ID or domain."
+      },
+      {
+        "name": "client_id",
+        "title": "Client ID",
+        "type": "text",
+        "required": true,
+        "description": "Application (client) ID of the Entra ID app registration."
+      },
+      {
+        "name": "client_secret",
+        "title": "Client Secret",
+        "type": "password",
+        "required": true,
+        "description": "Client secret of the app registration (Certificates & secrets)."
+      },
+      {
+        "name": "verify_ssl",
+        "title": "Verify SSL",
+        "type": "checkbox",
+        "required": false,
+        "value": true,
+        "description": "Specifies whether SSL certificates are to be verified."
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout (seconds)",
+        "type": "integer",
+        "required": false,
+        "value": 60,
+        "description": "Timeout for each Graph request."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "operation": "list_alerts",
+      "title": "List Alerts",
+      "description": "List security alerts from Microsoft Defender XDR (alerts_v2), filtered by service, status, severity, classification, determination, creation time or OData. Defender for Office 365 alerts use the service filter.",
+      "enabled": true,
+      "annotation": "list_alerts",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Service Source",
+          "type": "select",
+          "name": "service_source",
+          "required": false,
+          "options": [
+            "microsoftDefenderForOffice365",
+            "microsoftDefenderForEndpoint",
+            "microsoftDefenderForIdentity",
+            "microsoftDefenderForCloudApps",
+            "microsoftDefenderForCloud",
+            "microsoftDefenderForIoT"
+          ],
+          "description": "Only alerts from this Defender service. Office 365 alerts: microsoftDefenderForOffice365."
+        },
+        {
+          "title": "Status",
+          "type": "select",
+          "name": "status",
+          "required": false,
+          "options": [
+            "New",
+            "In Progress",
+            "Resolved"
+          ],
+          "description": "Only alerts in this status."
+        },
+        {
+          "title": "Severity",
+          "type": "select",
+          "name": "severity",
+          "required": false,
+          "options": [
+            "Unknown",
+            "Informational",
+            "Low",
+            "Medium",
+            "High"
+          ],
+          "description": "Only alerts of this severity."
+        },
+        {
+          "title": "Classification",
+          "type": "select",
+          "name": "classification",
+          "required": false,
+          "options": [
+            "Unknown",
+            "True Positive",
+            "False Positive",
+            "Informational, expected activity"
+          ],
+          "description": "Only alerts with this classification."
+        },
+        {
+          "title": "Determination",
+          "type": "select",
+          "name": "determination",
+          "required": false,
+          "options": [
+            "Multi Staged Attack",
+            "Malicious User Activity",
+            "Compromised Account",
+            "Malware",
+            "Phishing",
+            "Unwanted Software",
+            "Other",
+            "Security Testing",
+            "Line Of Business Application",
+            "Confirmed Activity",
+            "Not Malicious",
+            "Not Enough Data To Validate",
+            "Unknown",
+            "Apt",
+            "Security Personnel",
+            "Unknown Future Value"
+          ],
+          "description": "Only alerts with this determination."
+        },
+        {
+          "title": "Created After",
+          "type": "datetime",
+          "name": "created_after",
+          "required": false,
+          "description": "Only alerts created at or after this UTC time (ISO 8601)."
+        },
+        {
+          "title": "OData Filter",
+          "type": "text",
+          "name": "odata_filter",
+          "required": false,
+          "description": "Extra OData $filter clause, ANDed with the other filters."
+        },
+        {
+          "title": "Limit",
+          "type": "integer",
+          "name": "top",
+          "required": false,
+          "description": "Maximum alerts to return (1 to 1000, default 50). Pages are followed up to this count."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "description": "integer"
+          },
+          "items": {
+            "description": "array of alerts"
+          }
+        }
+      }
+    },
+    {
+      "operation": "get_alert",
+      "title": "Get Alert",
+      "description": "Read one alert by its id.",
+      "enabled": true,
+      "annotation": "get_alert",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Alert",
+          "type": "select",
+          "name": "alert_id",
+          "required": true,
+          "apiOperation": "list_alert_choices",
+          "description": "Alert, picked by title from the tenant's recent alerts. The stored value is 'title [alert id]'; a bare id also works."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "string"
+          },
+          "title": {
+            "description": "string"
+          },
+          "status": {
+            "description": "string"
+          },
+          "severity": {
+            "description": "string"
+          },
+          "serviceSource": {
+            "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "update_alert",
+      "title": "Update Alert",
+      "description": "Update an alert's status, classification, determination or assignee (at least one). Returns the alert after the update.",
+      "enabled": true,
+      "annotation": "update_alert",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Alert",
+          "type": "select",
+          "name": "alert_id",
+          "required": true,
+          "apiOperation": "list_alert_choices",
+          "description": "Alert, picked by title from the tenant's recent alerts. The stored value is 'title [alert id]'; a bare id also works."
+        },
+        {
+          "title": "Status",
+          "type": "select",
+          "name": "status",
+          "required": false,
+          "options": [
+            "New",
+            "In Progress",
+            "Resolved"
+          ],
+          "description": "New status."
+        },
+        {
+          "title": "Classification",
+          "type": "select",
+          "name": "classification",
+          "required": false,
+          "options": [
+            "Unknown",
+            "True Positive",
+            "False Positive",
+            "Informational, expected activity"
+          ],
+          "description": "New classification.",
+          "onchange": {
+            "True Positive": [
+              {
+                "title": "Determination",
+                "type": "select",
+                "name": "determination",
+                "required": false,
+                "options": [
+                  "Multi Staged Attack",
+                  "Malicious User Activity",
+                  "Compromised Account",
+                  "Malware",
+                  "Phishing",
+                  "Unwanted Software",
+                  "Other",
+                  "Security Testing",
+                  "Line Of Business Application",
+                  "Confirmed Activity",
+                  "Not Malicious",
+                  "Not Enough Data To Validate",
+                  "Unknown",
+                  "Apt",
+                  "Security Personnel",
+                  "Unknown Future Value"
+                ],
+                "description": "Why the alert was classified (shown for a classified alert)."
+              }
+            ],
+            "False Positive": [
+              {
+                "title": "Determination",
+                "type": "select",
+                "name": "determination",
+                "required": false,
+                "options": [
+                  "Multi Staged Attack",
+                  "Malicious User Activity",
+                  "Compromised Account",
+                  "Malware",
+                  "Phishing",
+                  "Unwanted Software",
+                  "Other",
+                  "Security Testing",
+                  "Line Of Business Application",
+                  "Confirmed Activity",
+                  "Not Malicious",
+                  "Not Enough Data To Validate",
+                  "Unknown",
+                  "Apt",
+                  "Security Personnel",
+                  "Unknown Future Value"
+                ],
+                "description": "Why the alert was classified (shown for a classified alert)."
+              }
+            ],
+            "Informational, expected activity": [
+              {
+                "title": "Determination",
+                "type": "select",
+                "name": "determination",
+                "required": false,
+                "options": [
+                  "Multi Staged Attack",
+                  "Malicious User Activity",
+                  "Compromised Account",
+                  "Malware",
+                  "Phishing",
+                  "Unwanted Software",
+                  "Other",
+                  "Security Testing",
+                  "Line Of Business Application",
+                  "Confirmed Activity",
+                  "Not Malicious",
+                  "Not Enough Data To Validate",
+                  "Unknown",
+                  "Apt",
+                  "Security Personnel",
+                  "Unknown Future Value"
+                ],
+                "description": "Why the alert was classified (shown for a classified alert)."
+              }
+            ]
+          }
+        },
+        {
+          "title": "Assigned To",
+          "type": "text",
+          "name": "assigned_to",
+          "required": false,
+          "description": "Owner (user principal name)."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "string"
+          },
+          "status": {
+            "description": "string"
+          },
+          "classification": {
+            "description": "string"
+          },
+          "determination": {
+            "description": "string"
+          },
+          "assignedTo": {
+            "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "title": "Execute Graph Request",
+      "description": "Call any Microsoft Graph v1.0 endpoint with the connector's own auth (pass-through). Graph errors come back as data (status_code, body); other hosts are refused.",
+      "enabled": true,
+      "annotation": "execute_api_request",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Method",
+          "type": "select",
+          "name": "method",
+          "required": true,
+          "options": [
+            "GET",
+            "POST",
+            "PATCH"
+          ],
+          "description": "HTTP method.",
+          "onchange": {
+            "GET": [],
+            "POST": [
+              {
+                "title": "Payload (JSON)",
+                "type": "text",
+                "name": "payload",
+                "required": false,
+                "description": "JSON body for POST or PATCH."
+              }
+            ],
+            "PATCH": [
+              {
+                "title": "Payload (JSON)",
+                "type": "text",
+                "name": "payload",
+                "required": false,
+                "description": "JSON body for POST or PATCH."
+              }
+            ]
+          }
+        },
+        {
+          "title": "Endpoint",
+          "type": "text",
+          "name": "endpoint",
+          "required": true,
+          "description": "Path under /v1.0, for example /security/alerts_v2. Full Graph URLs are accepted."
+        },
+        {
+          "title": "Query Parameters (JSON)",
+          "type": "text",
+          "name": "query_params",
+          "required": false,
+          "description": "JSON object of query parameters."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "description": "integer"
+          },
+          "ok": {
+            "description": "boolean"
+          },
+          "body": {
+            "description": "object or string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "health_check",
+      "title": "Health Check",
+      "description": "Acquire a Graph token and read one alert.",
+      "enabled": true,
+      "annotation": "health_check",
+      "category": "investigation",
+      "parameters": [],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "string"
+          },
+          "count": {
+            "description": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_alert_choices",
+      "title": "List Alert Choices",
+      "description": "Dropdown source for the Alert picker: up to 100 recent alerts as 'title [alert id]' strings.",
+      "enabled": true,
+      "annotation": "list_alert_choices",
+      "category": "investigation",
+      "parameters": [],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "array of strings"
+          }
+        }
+      },
+      "visible": false
+    }
+  ]
+}

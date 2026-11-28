@@ -1,0 +1,594 @@
+{
+  "name": "microsoft-defender-office-365",
+  "label": "Microsoft Defender For Office 365",
+  "version": "1.1.0",
+  "description": "Microsoft Defender for Office 365 safeguards your organization against malicious threats posed by email messages, links (URLs), and collaboration tools. This connector facilitates automated operations related to alerts.",
+  "publisher": "Fortinet",
+  "cs_approved": true,
+  "cs_compatible": true,
+  "category": "Threat Protection",
+  "icon_small_name": "small.png",
+  "icon_large_name": "large.png",
+  "ingestion_supported": true,
+  "ingestion_modes": [
+    "scheduled"
+  ],
+  "help_online": "https://docs.fortinet.com/document/fortisoar/1.1.0/microsoft-defender-office-365/536/microsoft-defender-office-365-v1-1-0",
+  "configuration": {
+    "fields": [
+      {
+        "title": "Get Access Token",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "select",
+        "options": [
+          "On behalf of User - Delegated Permission",
+          "Without a User - Application Permission"
+        ],
+        "name": "auth_type",
+        "value": "Without a User - Application Permission",
+        "description": "Select the method using which you will get authentication tokens used to access the security graph APIs. You can choose between On behalf of User – Delegated Permission or Without a User - Application Permission. For more information, see the Getting Access Tokens section. ",
+        "onchange": {
+          "Without a User - Application Permission": [
+            {
+              "title": "Server URL",
+              "required": true,
+              "editable": true,
+              "visible": true,
+              "type": "text",
+              "name": "resource",
+              "value": "https://graph.microsoft.com",
+              "description": "The service-based URI to which you will connect and perform the automated operations."
+            },
+            {
+              "title": "Client ID",
+              "required": true,
+              "editable": true,
+              "visible": true,
+              "type": "text",
+              "name": "client_id",
+              "description": "Unique ID of the Azure Active Directory application that is used to create an authentication token required to access the API. "
+            },
+            {
+              "title": "Client Secret",
+              "required": true,
+              "editable": true,
+              "visible": true,
+              "type": "password",
+              "name": "client_secret",
+              "description": "Unique Client Secret of the Azure Active Directory application that is used to create an authentication token required to access the API. For information on how to get the secret key, see https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/exposed-apis-create-app-webapp."
+            },
+            {
+              "title": "Tenant ID",
+              "required": true,
+              "editable": true,
+              "visible": true,
+              "type": "text",
+              "name": "tenant_id",
+              "description": "ID of the tenant that you have been provided for your Azure Active Directory instance. "
+            },
+            {
+              "title": "Verify SSL",
+              "required": false,
+              "editable": true,
+              "visible": true,
+              "type": "checkbox",
+              "name": "verify_ssl",
+              "value": true,
+              "description": "Specifies whether the SSL certificate for the server is to be verified or not. By default, this option is set as True."
+            }
+          ],
+          "On behalf of User - Delegated Permission": [
+            {
+              "title": "Server URL",
+              "required": true,
+              "editable": true,
+              "visible": true,
+              "type": "text",
+              "name": "resource",
+              "value": "https://graph.microsoft.com",
+              "description": "The service-based URI to which you will connect and perform the automated operations."
+            },
+            {
+              "title": "Client ID",
+              "required": true,
+              "editable": true,
+              "visible": true,
+              "type": "text",
+              "name": "client_id",
+              "description": "Unique ID of the Azure Active Directory application that is used to create an authentication token required to access the API. "
+            },
+            {
+              "title": "Client Secret",
+              "required": true,
+              "editable": true,
+              "visible": true,
+              "type": "password",
+              "name": "client_secret",
+              "description": "Unique Client Secret of the Azure Active Directory application that is used to create an authentication token required to access the API. For information on how to get the secret key, see https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/exposed-apis-create-app-webapp. "
+            },
+            {
+              "title": "Tenant ID",
+              "required": true,
+              "editable": true,
+              "visible": true,
+              "type": "text",
+              "name": "tenant_id",
+              "description": "ID of the tenant that you have been provided for your Azure Active Directory instance. "
+            },
+            {
+              "title": "Authorization Code",
+              "required": true,
+              "editable": true,
+              "visible": true,
+              "type": "password",
+              "name": "code",
+              "tooltip": "The authorization code that you acquired in the authorization step. Please refer doc for more information.",
+              "description": "(Only Applicable to On behalf of User – Delegated Permission) The authorization code that you acquired during the authorization step. For more information, see the Getting Access Tokens using the Delegated Permissions method section. "
+            },
+            {
+              "title": "Redirect URL",
+              "required": false,
+              "editable": true,
+              "visible": true,
+              "type": "text",
+              "name": "redirect_url",
+              "tooltip": "By default it is set to https://localhost/myapp",
+              "placeholder": "https://localhost/myapp",
+              "description": "(Only Applicable to On behalf of User – Delegated Permission) The redirect_url of your app, where authentication responses can be sent and received by your app. The redirect URL that you specify here must exactly match one of the redirect_url's you have registered in your app registration portal. By default it is set to https://localhost/myapp"
+            },
+            {
+              "title": "Verify SSL",
+              "required": false,
+              "editable": true,
+              "visible": true,
+              "type": "checkbox",
+              "name": "verify_ssl",
+              "value": true,
+              "description": "Specifies whether the SSL certificate for the server is to be verified or not. By default, this option is set as True."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "operations": [
+    {
+      "operation": "list_alerts",
+      "title": "List Alerts",
+      "description": "Retrieves details for the top recent alerts or alert details for a specific alert from Microsoft Defender For Office 365 based on the filter and other input parameters you have specified.",
+      "category": "investigation",
+      "annotation": "list_alerts",
+      "handler_method": true,
+      "enabled": true,
+      "output_schema": {
+        "@odata.context": "",
+        "value": [
+          {
+            "id": "",
+            "providerAlertId": "",
+            "incidentId": "",
+            "status": "",
+            "severity": "",
+            "classification": "",
+            "determination": "",
+            "serviceSource": "",
+            "detectionSource": "",
+            "detectorId": "",
+            "tenantId": "",
+            "title": "",
+            "description": "",
+            "recommendedActions": "",
+            "category": "",
+            "assignedTo": "",
+            "alertWebUrl": "",
+            "incidentWebUrl": "",
+            "actorDisplayName": "",
+            "threatDisplayName": "",
+            "threatFamilyName": "",
+            "mitreTechniques": [],
+            "createdDateTime": "",
+            "lastUpdateDateTime": "",
+            "resolvedDateTime": "",
+            "firstActivityDateTime": "",
+            "lastActivityDateTime": "",
+            "comments": [
+              {
+                "comment": "",
+                "createdByDisplayName": "",
+                "createdDateTime": ""
+              }
+            ],
+            "evidence": [
+              {
+                "@odata.type": "",
+                "createdDateTime": "",
+                "verdict": "",
+                "remediationStatus": "",
+                "remediationStatusDetails": "",
+                "roles": [],
+                "tags": [],
+                "firstSeenDateTime": "",
+                "mdeDeviceId": "",
+                "azureAdDeviceId": "",
+                "deviceDnsName": "",
+                "osPlatform": "",
+                "osBuild": "",
+                "version": "",
+                "healthStatus": "",
+                "riskScore": "",
+                "rbacGroupId": "",
+                "rbacGroupName": "",
+                "onboardingStatus": "",
+                "defenderAvStatus": "",
+                "vmMetadata": "",
+                "loggedOnUsers": [
+                  {
+                    "accountName": "",
+                    "domainName": ""
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "title": "Status",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "options": [
+            "New",
+            "In Progress",
+            "Resolved",
+            "Unknown Future Value"
+          ],
+          "name": "status",
+          "tooltip": "Specify the current status of the alert based on which you want to retrieve the alert from Microsoft Defender For Office 365.",
+          "value": "",
+          "description": "Select the status of the alert that you are searching for in Microsoft Defender For Office 365. Available options are 'New', 'In Progress', 'Resolved'. or 'Unknown Future Value'. "
+        },
+        {
+          "title": "Severity",
+          "tooltip": "Specify the severity of the alert based on which you want to retrieve the alert form Microsoft Defender For Office 365.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "options": [
+            "Unknown",
+            "Informational",
+            "Low",
+            "Medium",
+            "High",
+            "Unknown Future Value"
+          ],
+          "name": "severity",
+          "description": "Select the severity of the alert that you are searching for in Microsoft Defender For Office 365. You can choose between the following options: 'Unknown', 'Informational', 'Low', 'Medium', 'Unknown Future Value' or 'High'."
+        },
+        {
+          "title": "Classification",
+           "tooltip": "Specify the classification of the alert based on which you want to retrieve the alert form Microsoft Defender For Office 365.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "options": [
+            "Unknown",
+            "False Positive",
+            "True Positive",
+            "Informational, expected activity",
+            "Unknown Future Value"
+          ],
+          "name": "classification",
+          "description": "Select the classification of the alert that you are searching for in Microsoft Defender For Office 365. "
+        },
+        {
+          "title": "Determination",
+         "tooltip": "Specify the determination of the alert based on which you want to retrieve the alert form Microsoft Defender For Office 365.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "options": [
+            "Multi Staged Attack",
+            "Malicious User Activity",
+            "Compromised Account",
+            "Malware",
+            "Phishing",
+            "Unwanted Software",
+            "Other",
+            "Security Testing",
+            "Line Of Business Application",
+            "Confirmed Activity",
+            "Not Malicious",
+            "Not Enough Data To Validate",
+            "Unknown",
+            "Apt",
+            "Security Personnel",
+            "Unknown Future Value"
+          ],
+          "name": "determination",
+          "description": "Select the determination of the alert that you are searching for in Microsoft Defender For Office 365"
+        },
+        {
+          "title": "Start Date",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "datetime",
+          "name": "start_date",
+          "tooltip": "Start DateTime (creation time of alert) from when you want to search for alerts in Microsoft Defender For Office 365. ",
+          "description": "Start DateTime (creation time of alert) from when you want to search for alerts in Microsoft Defender For Office 365. "
+        },
+        {
+          "title": "Filter Query",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "query",
+          "tooltip": "Use this field to filter on any of the alert fields in the format \"{property} eq '{property-value}'\", The OData's Filter query is supported on assignedTo, classification, determination, createdDateTime, lastUpdateDateTime, severity, serviceSource and status",
+          "placeholder": "e.g status eq 'New'",
+          "description": "Specify the filter query based on which you want to retrieve alerts from Microsoft Defender For Office 365. The OData's Filter query is supported on assignedTo, classification, determination, createdDateTime, lastUpdateDateTime, severity, serviceSource and status alert fields."
+        },
+        {
+          "title": "Number of Alerts to Fetch",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "integer",
+          "name": "$top",
+          "description": "Specify the maximum number of alerts that you want this operation to return in the response."
+        },
+        {
+          "title": "Offset",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "$skip",
+          "tooltip": "To skip the first n element based upon the value you specify in there",
+          "description": "(Optional) Specify the count of the first few records to skip while retrieving response from Microsoft Defender For Office 365."
+        }
+      ]
+    },
+    {
+      "operation": "get_alert",
+      "title": "Get Alert",
+      "description": "Retrieves details for a specific alert from Microsoft Defender For Office 365, based on the alert ID you have specified.",
+      "category": "investigation",
+      "annotation": "get_alert",
+      "enabled": true,
+      "output_schema": {
+        "@odata.context": "",
+        "id": "",
+        "providerAlertId": "",
+        "incidentId": "",
+        "status": "",
+        "severity": "",
+        "classification": "",
+        "determination": "",
+        "serviceSource": "",
+        "detectionSource": "",
+        "detectorId": "",
+        "tenantId": "",
+        "title": "",
+        "description": "",
+        "recommendedActions": "",
+        "category": "",
+        "assignedTo": "",
+        "alertWebUrl": "",
+        "incidentWebUrl": "",
+        "actorDisplayName": "",
+        "threatDisplayName": "",
+        "threatFamilyName": "",
+        "mitreTechniques": [],
+        "createdDateTime": "",
+        "lastUpdateDateTime": "",
+        "resolvedDateTime": "",
+        "firstActivityDateTime": "",
+        "lastActivityDateTime": "",
+        "comments": [
+          {
+            "comment": "",
+            "createdByDisplayName": "",
+            "createdDateTime": ""
+          }
+        ],
+        "evidence": [
+          {
+            "@odata.type": "",
+            "createdDateTime": "",
+            "verdict": "",
+            "remediationStatus": "",
+            "remediationStatusDetails": "",
+            "roles": [],
+            "tags": [],
+            "firstSeenDateTime": "",
+            "mdeDeviceId": "",
+            "azureAdDeviceId": "",
+            "deviceDnsName": "",
+            "osPlatform": "",
+            "osBuild": "",
+            "version": "",
+            "healthStatus": "",
+            "riskScore": "",
+            "rbacGroupId": "",
+            "rbacGroupName": "",
+            "onboardingStatus": "",
+            "defenderAvStatus": "",
+            "vmMetadata": "",
+            "loggedOnUsers": [
+              {
+                "accountName": "",
+                "domainName": ""
+              }
+            ]
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "title": "Alert ID",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "id",
+          "value": "",
+          "description": "Specify the ID of the alert whose details you want to retrieve from Microsoft Defender For Office 365."
+        }
+      ]
+    },
+    {
+      "operation": "update_alert",
+      "title": "Update Alert",
+      "description": "Updates properties such as the status, classification, etc. of a specific alert in Microsoft Defender For Office 365, based on the alert ID and other input parameters you have specified.",
+      "category": "investigation",
+      "annotation": "update_alert",
+      "enabled": true,
+      "output_schema":{
+        "@odata.context": "",
+        "id": "",
+        "providerAlertId": "",
+        "incidentId": "",
+        "status": "",
+        "severity": "",
+        "classification": "",
+        "determination": "",
+        "serviceSource": "",
+        "detectionSource": "",
+        "detectorId": "",
+        "tenantId": "",
+        "title": "",
+        "description": "",
+        "recommendedActions": "",
+        "category": "",
+        "assignedTo": "",
+        "alertWebUrl": "",
+        "incidentWebUrl": "",
+        "actorDisplayName": "",
+        "threatDisplayName": "",
+        "threatFamilyName": "",
+        "mitreTechniques": [],
+        "createdDateTime": "",
+        "lastUpdateDateTime": "",
+        "resolvedDateTime": "",
+        "firstActivityDateTime": "",
+        "lastActivityDateTime": "",
+        "comments": [],
+        "evidence": [
+            {
+                "@odata.type": "",
+                "createdDateTime": "",
+                "verdict": "",
+                "remediationStatus": "",
+                "remediationStatusDetails": "",
+                "roles": [],
+                "tags": [],
+                "primaryAddress": "",
+                "displayName": "",
+                "userAccount": {
+                    "accountName": "",
+                    "domainName": "",
+                    "userSid": "",
+                    "azureAdUserId": "",
+                    "userPrincipalName": ""
+                }
+            }
+        ]
+    },
+      "parameters": [
+        {
+          "title": "Alert ID",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "id",
+          "value": "",
+          "description": "Specify the ID of the alert that you want to update in Microsoft Defender For Office 365. "
+        },
+        {
+          "title": "Status",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "options": [
+            "New",
+            "In Progress",
+            "Resolved",
+            "Unknown Future Value"
+          ],
+          "name": "status",
+          "tooltip": "Specify the status of the alert which you want to update on Microsoft Defender For Office 365.",
+          "value": "",
+          "description": "Select the status of the alert which you want to update on Microsoft Defender For Office 365. Available options are 'New', 'In Progress', 'Resolved'. or 'Unknown Future Value'. "
+        },
+        {
+          "title": "Classification",
+          "tooltip": "Specify the classification of the alert which you want to update on Microsoft Defender For Office 365.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "options": [
+            "Unknown",
+            "False Positive",
+            "True Positive",
+            "Informational, expected activity",
+            "Unknown Future Value"
+          ],
+          "name": "classification",
+          "description": "Select the classification of the alert which you want to update on Microsoft Defender For Office 365."
+        },
+        {
+          "title": "Determination",
+          "tooltip": "Specify the determination of the alert which you want to update on Microsoft Defender For Office 365.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "options": [
+            "Multi Staged Attack",
+            "Malicious User Activity",
+            "Compromised Account",
+            "Malware",
+            "Phishing",
+            "Unwanted Software",
+            "Other",
+            "Security Testing",
+            "Line Of Business Application",
+            "Confirmed Activity",
+            "Not Malicious",
+            "Not Enough Data To Validate",
+            "Unknown",
+            "Apt",
+            "Security Personnel",
+            "Unknown Future Value"
+          ],
+          "name": "determination",
+          "description": "Select the determination of the alert which you want to update on Microsoft Defender For Office 365."
+        },
+        {
+          "title": "Assigned To",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "assignedTo",
+          "tooltip": "Specify the email address of the user to whom alert needs to be assigned.",
+          "placeholder": "test@example.com",
+          "value": "",
+          "description": "(Optional) Specify the assignment, i.e., the person to whom you want to assign the alert that you want to update in Microsoft Defender For Office 365."
+        }
+      ]
+    }
+  ]
+}

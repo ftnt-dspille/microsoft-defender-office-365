@@ -1,0 +1,7 @@
+{
+  "operation": "execute_api_request",
+  "status": 404,
+  "source": "live",
+  "error": "Graph 404 ResourceNotFound: Alert 00000000-0000-4000-8000-00000000000a_1 was not found",
+  "note": "pass-through returns the status as data; text rebuilt from the returned body"
+}

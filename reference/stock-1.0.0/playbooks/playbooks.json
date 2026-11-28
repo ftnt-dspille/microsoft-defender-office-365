@@ -1,0 +1,773 @@
+{
+  "type": "workflow_collections",
+  "data": [
+    {
+      "@context": "/api/3/contexts/WorkflowCollection",
+      "@type": "WorkflowCollection",
+      "name": "Sample - Microsoft Defender For Office 365 - 1.1.0",
+      "description": "Sample playbooks for \"Microsoft Defender For Office 365\" connector. If you are planning to use any of the sample playbooks in your environment, ensure that you clone those playbooks and move them to a different collection, since the sample playbook collection gets deleted during connector upgrade and delete.",
+      "visible": true,
+      "image": "/api/3/images/3539d536-b4a5-4e2a-8b29-2af45ce2659b",
+      "id": 231,
+      "createDate": 1675924206.961457,
+      "modifyDate": 1675924206.961457,
+      "deletedAt": null,
+      "importedBy": [],
+      "recordTags": [
+        "Microsoft",
+        "microsoft-defender-office-365"
+      ],
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Update Alert",
+          "aliasName": null,
+          "tag": "#Microsoft Defender For Office 365",
+          "description": "Updates properties such as the status, classification, etc. of a specific alert in Microsoft Defender For Office 365, based on the alert ID and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/b5eec755-8a11-4bc9-8ae8-82a7dd382714",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/021d01c7-6d76-4643-b221-f8500fe8a1c5",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "22947d4a-90e0-4e02-b1d3-0760eacf6a84",
+                "title": "Microsoft Defender For Office 365: Update Alert",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "021d01c7-6d76-4643-b221-f8500fe8a1c5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Update Alert",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Defender For Office 365",
+                "config": "''",
+                "params": {
+                  "id": "",
+                  "status": "",
+                  "assignedTo": ""
+                },
+                "version": "1.1.0",
+                "connector": "microsoft-defender-office-365",
+                "operation": "update_alert",
+                "operationTitle": "Update Alert",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "f9e105f8-3441-426b-805d-08062f2d117c"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Update Alert",
+              "targetStep": "/api/3/workflow_steps/f9e105f8-3441-426b-805d-08062f2d117c",
+              "sourceStep": "/api/3/workflow_steps/021d01c7-6d76-4643-b221-f8500fe8a1c5",
+              "label": null,
+              "isExecuted": false,
+              "uuid": "ab88350f-165b-4221-8c49-d2380e858597"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "2198545a-5011-4540-9596-a3680e798bb9",
+          "id": 3408,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-defender-office-365"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "> Microsoft Defender For Office 365 > Fetch and Create",
+          "aliasName": null,
+          "tag": "#microsoft-defender-for-office-365 #fetch #dataingestion #create",
+          "description": "Fetch alerts from Microsoft Defender for Office 365 and Creates records in FortiSOAR.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1675935891,
+          "collection": "/api/3/workflow_collections/b5eec755-8a11-4bc9-8ae8-82a7dd382714",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/731b8a9d-6f25-41e6-8ab4-a33ed8916c34",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Record",
+              "description": null,
+              "arguments": {
+                "for_each": {
+                  "item": "{{vars.steps.Fetch_Microsoft_Defender_Office_365_Alerts.data.value}}",
+                  "__bulk": true,
+                  "parallel": false,
+                  "condition": "",
+                  "batch_size": 100
+                },
+                "resource": {
+                  "name": "{{vars.item[\"title\"]}}",
+                  "type": "/api/3/picklists/574a6ee2-7265-4701-815e-cff83b053bce",
+                  "state": "/api/3/picklists/a1bac09b-1441-45aa-ad1b-c88744e48e72",
+                  "source": "{{vars.item[\"serviceSource\"]}}",
+                  "status": "{{vars.item[\"status\"] | resolveRange(vars.alerts_status_map)}}",
+                  "severity": "{{vars.item[\"severity\"] | resolveRange(vars.alerts_severity_map)}}",
+                  "__replace": "true",
+                  "sourcedata": "{{vars.item | toJSON }}",
+                  "description": "Alert ID: {{vars.item[\"id\"]}}\nAzure Tenant ID: {{vars.item[\"tenantId\"]}}\nAlert Category: {{vars.item[\"category\"]}}\nDescription: {{vars.item[\"description\"]}}",
+                  "ackSlaStatus": "/api/3/picklists/72979f64-e8b9-4888-a965-957e0ec24818",
+                  "respSlaStatus": "/api/3/picklists/72979f64-e8b9-4888-a965-957e0ec24818",
+                  "priorityWeight": 1,
+                  "escalatedtoincident": "/api/3/picklists/2128a09c-153d-4db3-985d-de6be33deae5",
+                  "alertRemainingAckSLA": 0
+                },
+                "operation": "Overwrite",
+                "collection": "/api/3/upsert/alerts",
+                "__recommend": [],
+                "fieldOperation": {
+                  "recordTags": "Overwrite"
+                },
+                "step_variables": []
+              },
+              "status": null,
+              "top": "580",
+              "left": "1180",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "06342f7d-177f-4076-b6cc-ce5040f2e606"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Record Current Time",
+              "description": null,
+              "arguments": {
+                "curr_timestamp": "{{arrow.utcnow().format('YYYY-MM-DDTHH:mm:ss.ssss')+\"Z\"}}"
+              },
+              "status": null,
+              "top": "580",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "39c5ac31-d0e7-4836-969e-802ce8be9c6e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Time Configuration",
+              "description": null,
+              "arguments": {
+                "last_pull_time": "{% if (vars.steps.Get_Macro_Value.data[\"hydra:member\"] | length) > 0%}{{vars.steps.Get_Macro_Value.data[\"hydra:member\"][0].value }}{% else %}{{arrow.utcnow().shift(minutes=-vars.fetch_alerts_in_last_X_minutes).format('YYYY-MM-DDTHH:mm:ss.ssss')+\"Z\"}}{% endif %}"
+              },
+              "status": null,
+              "top": "320",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "5ba735a7-35a1-4809-a49c-0fdc45f2cff6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  },
+                  "_configuration_schema": "[\n  {\n    \"title\":\"Pull Alerts Created in Last X min\",\n    \"required\":true,\n    \"editable\":true,\n    \"visible\":true,\n    \"type\":\"integer\",\n    \"name\":\"fetch_alerts_in_last_X_minutes\"\n  },\n  {\n    \"title\":\"Status\",\n    \"required\":false,\n    \"editable\":true,\n    \"visible\":true,\n    \"type\":\"select\",\n    \"options\":[\n      \"New\",\n      \"In Progress\",\n      \"Resolved\",\n      \"Unknown Future Value\"\n    ],\n    \"name\":\"status\",\n    \"tooltip\":\"Specify the current status of the alert based on which you want to retrieve the alert form Microsoft Defender For Office 365.\"\n  },\n  {\n    \"title\":\"Severity\",\n    \"tooltip\":\"Specify the severity of the alert based on which you want to retrieve the alert form Microsoft Defender For Office 365.\",\n    \"required\":false,\n    \"editable\":true,\n    \"visible\":true,\n    \"type\":\"select\",\n    \"options\":[\n      \"Unknown\",\n      \"Informational\",\n      \"Low\",\n      \"Medium\",\n      \"High\",\n      \"Unknown Future Value\"\n    ],\n    \"name\":\"severity\"\n  },\n  {\n    \"title\":\"Classification\",\n    \"tooltip\":\"Classification of the alert\",\n    \"required\":false,\n    \"editable\":true,\n    \"visible\":true,\n    \"type\":\"select\",\n    \"options\":[\n      \"Unknown\",\n      \"False Positive\",\n      \"True Positive\",\n      \"Informational, expected activity\",\n      \"Unknown Future Value\"\n    ],\n    \"name\":\"classification\"\n  },\n  {\n    \"title\":\"Determination\",\n    \"tooltip\":\"Determination of the alert\",\n    \"required\":false,\n    \"editable\":true,\n    \"visible\":true,\n    \"type\":\"select\",\n    \"options\":[\n      \"Multi Staged Attack\",\n      \"Malicious User Activity\",\n      \"Compromised Account\",\n      \"Malware\",\n      \"Phishing\",\n      \"Unwanted Software\",\n      \"Other\",\n      \"Security Testing\",\n      \"Line Of Business Application\",\n      \"Confirmed Activity\",\n      \"Not Malicious\",\n      \"Not Enough Data To Validate\",\n      \"Unknown\",\n      \"Apt\",\n      \"Security Personnel\",\n      \"Unknown Future Value\"\n    ],\n    \"name\":\"determination\"\n  },\n  {\n    \"title\":\"Filter Query\",\n    \"required\":false,\n    \"editable\":true,\n    \"visible\":true,\n    \"type\":\"text\",\n    \"name\":\"query\",\n    \"tooltip\":\"Use this field to filter on any of the alert fields in the format \\\"{property} eq '{property-value}'\\\", The OData's Filter query is supported on assignedTo, classification, determination, lastUpdateDateTime, severity, serviceSource and status\",\n    \"placeholder\":\"e.g status eq 'New'\"\n  },\n  {\n    \"title\":\"Number of Alerts to Fetch\",\n    \"required\":false,\n    \"editable\":true,\n    \"visible\":true,\n    \"type\":\"integer\",\n    \"name\":\"top\"\n  }\n]"
+                }
+              },
+              "status": null,
+              "top": "20",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62",
+              "group": null,
+              "uuid": "731b8a9d-6f25-41e6-8ab4-a33ed8916c34"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Return Sample Data",
+              "description": null,
+              "arguments": {
+                "data": "[{\n        \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2/$entity\",\n        \"id\": \"fac66a8fca-c677-47fd-6c00-08db08dae28f\",\n        \"providerAlertId\": \"c66a8fca-c677-47fd-6c00-08db08dae28f\",\n        \"incidentId\": \"15\",\n        \"status\": \"1\",\n        \"severity\": \"low\",\n        \"classification\": null,\n        \"determination\": null,\n        \"serviceSource\": \"microsoftDefenderForOffice365\",\n        \"detectionSource\": \"microsoftDefenderForOffice365\",\n        \"detectorId\": \"b26a5770-0c38-434a-9380-3a3c2c27bbb3\",\n        \"tenantId\": \"a6772557-4190-4436-be2e-ca1efcaf9e22\",\n        \"title\": \"Email reported by user as malware or phish\",\n        \"description\": \"This alert is triggered when any email message is reported as malware or phish by users -V1.0.0.3\",\n        \"recommendedActions\": \"\",\n        \"category\": \"InitialAccess\",\n        \"assignedTo\": null,\n        \"alertWebUrl\": \"https://security.microsoft.com/alerts/fac66a8fca-c677-47fd-6c00-08db08dae28f?tid=a6772557-4190-4436-be2e-ca1efcaf9e22\",\n        \"incidentWebUrl\": \"https://security.microsoft.com/incidents/15?tid=a6772557-4190-4436-be2e-ca1efcaf9e22\",\n        \"actorDisplayName\": null,\n        \"threatDisplayName\": null,\n        \"threatFamilyName\": null,\n        \"mitreTechniques\": [\n            \"T1566\"\n        ],\n        \"createdDateTime\": \"2023-02-07T07:17:38.9038927Z\",\n        \"lastUpdateDateTime\": \"2023-02-08T11:02:24.0333333Z\",\n        \"resolvedDateTime\": null,\n        \"firstActivityDateTime\": \"2023-02-07T07:13:00Z\",\n        \"lastActivityDateTime\": \"2023-02-07T07:14:00Z\",\n        \"comments\": [],\n        \"evidence\": [\n            {\n                \"@odata.type\": \"#microsoft.graph.security.mailboxEvidence\",\n                \"createdDateTime\": \"2023-02-07T07:17:39.0366667Z\",\n                \"verdict\": \"unknown\",\n                \"remediationStatus\": \"none\",\n                \"remediationStatusDetails\": null,\n                \"roles\": [],\n                \"tags\": [],\n                \"primaryAddress\": \"usurana@75s118.onmicrosoft.com\",\n                \"displayName\": \"Utkarsh  Surana\",\n                \"userAccount\": {\n                    \"accountName\": \"usurana\",\n                    \"domainName\": null,\n                    \"userSid\": \"S-1-12-1-1178866484-1294545286-1164212911-1541617714\",\n                    \"azureAdUserId\": \"46441334-3186-4d29-af7a-64453238e35b\",\n                    \"userPrincipalName\": \"usurana@75s118.onmicrosoft.com\"\n                }\n            },\n            {\n                \"@odata.type\": \"#microsoft.graph.security.analyzedMessageEvidence\",\n                \"createdDateTime\": \"2023-02-07T07:17:39.0366667Z\",\n                \"verdict\": \"unknown\",\n                \"remediationStatus\": \"none\",\n                \"remediationStatusDetails\": null,\n                \"roles\": [],\n                \"tags\": [],\n                \"networkMessageId\": \"6e838777-cc87-4f11-0f6e-08db08c400f3\",\n                \"internetMessageId\": \"<fb852abb-61f7-4401-8116-c8fb07555302@az.northcentralus.unknown.microsoft.com>\",\n                \"subject\": \"Azure AD Identity Protection Weekly Digest\",\n                \"language\": \"en\",\n                \"senderIp\": null,\n                \"recipientEmailAddress\": \"usurana@75s118.onmicrosoft.com\",\n                \"antiSpamDirection\": null,\n                \"deliveryAction\": \"delivered\",\n                \"deliveryLocation\": \"inbox\",\n                \"urn\": \"urn:MailEntity:9c8ca27ee53685f9265bccae1fe25b5c\",\n                \"threats\": [\n                    \"EmailVolumeAnomaly\",\n                    \"EmailVolumeAnomaly\"\n                ],\n                \"threatDetectionMethods\": [],\n                \"urls\": [\n                    \"https://twitter.com/azure\",\n                    \"https://www.facebook.com/microsoftazure\",\n                    \"https://www.youtube.com/@MicrosoftAzure\",\n                    \"https://www.linkedin.com/showcase/microsoft-developers\",\n                    \"https://nam.safelink.emails.azure.net/redirect/?destination=https%3A%2F%2Fportal.azure.com%2F75s118.onmicrosoft.com%23blade%2FMicrosoft_AAD_IAM%2FIdentityProtectionMenuBlade%2FRiskyUsers%2FViaDigest%2Ftrue&p=bT1mYjg1MmFiYi02MWY3LTQ0MDEtODExNi1jOGZiMDc1NTUzMDImdT1hZW8mbD03NXMxMTgub25taWNyb3NvZnQuY29t\",\n                    \"https://nam.safelink.emails.azure.net/redirect/?destination=https%3A%2F%2Fportal.azure.com%2F75s118.onmicrosoft.com%23blade%2FMicrosoft_AAD_IAM%2FIdentityProtectionMenuBlade%2FRiskySignIns%2FViaDigest%2Ftrue&p=bT1mYjg1MmFiYi02MWY3LTQ0MDEtODExNi1jOGZiMDc1NTUzMDImdT1hZW8mbD03NXMxMTgub25taWNyb3NvZnQuY29tXzI%3D\",\n                    \"https://nam.safelink.emails.azure.net/redirect/?destination=https%3A%2F%2Fwww.facebook.com%2Fmicrosoftazure&p=bT1mYjg1MmFiYi02MWY3LTQ0MDEtODExNi1jOGZiMDc1NTUzMDImdT1hZW8mbD1mb290ZXIlM0FmYWNlYm9vaw%3D%3D\",\n                    \"https://nam.safelink.emails.azure.net/redirect/?destination=https%3A%2F%2Ftwitter.com%2Fazure&p=bT1mYjg1MmFiYi02MWY3LTQ0MDEtODExNi1jOGZiMDc1NTUzMDImdT1hZW8mbD1mb290ZXIlM0F0d2l0dGVy\",\n                    \"https://nam.safelink.emails.azure.net/redirect/?destination=https%3A%2F%2Fwww.youtube.com%2F%40MicrosoftAzure&p=bT1mYjg1MmFiYi02MWY3LTQ0MDEtODExNi1jOGZiMDc1NTUzMDImdT1hZW8mbD1mb290ZXIlM0F5b3V0dWJl\",\n                    \"https://nam.safelink.emails.azure.net/redirect/?destination=https%3A%2F%2Fwww.linkedin.com%2Fshowcase%2Fmicrosoft-developers&p=bT1mYjg1MmFiYi02MWY3LTQ0MDEtODExNi1jOGZiMDc1NTUzMDImdT1hZW8mbD1mb290ZXIlM0FsaW5rZWRpbg%3D%3D\"\n                ],\n                \"urlCount\": 10,\n                \"attachmentsCount\": 0,\n                \"receivedDateTime\": \"2023-02-07T04:30:17Z\",\n                \"p1Sender\": {\n                    \"emailAddress\": \"azure-noreply@microsoft.com\",\n                    \"displayName\": null,\n                    \"domainName\": \"microsoft.com\"\n                },\n                \"p2Sender\": {\n                    \"emailAddress\": \"azure-noreply@microsoft.com\",\n                    \"displayName\": \"Microsoft Azure\",\n                    \"domainName\": \"microsoft.com\"\n                }\n            },\n            {\n                \"@odata.type\": \"#microsoft.graph.security.userEvidence\",\n                \"createdDateTime\": \"2023-02-07T07:17:39.0366667Z\",\n                \"verdict\": \"unknown\",\n                \"remediationStatus\": \"none\",\n                \"remediationStatusDetails\": null,\n                \"roles\": [],\n                \"tags\": [],\n                \"userAccount\": {\n                    \"accountName\": \"usurana\",\n                    \"domainName\": \"\",\n                    \"userSid\": \"S-1-12-1-1178866484-1294545286-1164212911-1541617714\",\n                    \"azureAdUserId\": \"46441334-3186-4d29-af7a-64453238e35b\",\n                    \"userPrincipalName\": \"usurana@75s118.onmicrosoft.com\"\n                }\n            },\n            {\n                \"@odata.type\": \"#microsoft.graph.security.mailClusterEvidence\",\n                \"createdDateTime\": \"2023-02-07T08:22:43.8333333Z\",\n                \"verdict\": \"unknown\",\n                \"remediationStatus\": \"none\",\n                \"remediationStatusDetails\": null,\n                \"roles\": [],\n                \"tags\": [],\n                \"clusterBy\": \"Subject;SenderIp;AntispamDirection;ContentType\",\n                \"clusterByValue\": \"Azure AD Identity Protection Weekly Digest;20.51.6.32;1;1\",\n                \"query\": \"( (( (Subject:\\\"Azure AD Identity Protection Weekly Digest\\\") ) AND ( (SenderIp:\\\"20.51.6.32\\\") ) AND ( (AntispamDirection:\\\"1\\\") ) AND ( (ContentType: 1) )) AND NOT(XmiInfoTenantPolicyFinalVerdictSource:PhishEdu) AND NOT(XmiInfoTenantPolicyFinalVerdictSource:SecOps))\",\n                \"urn\": \"urn:MailClusterEntity:3956afba2b38ba4c76773bec75869dba\",\n                \"emailCount\": 6,\n                \"networkMessageIds\": [\n                    \"d0c64095-f52c-4a46-a20e-08db08c3f337\",\n                    \"6e838777-cc87-4f11-0f6e-08db08c400f3\",\n                    \"d29c52c1-2e12-4aeb-b5a3-08db08c3fdf3\",\n                    \"4d1ea8d4-554e-449d-871e-08db08c3d7b4\",\n                    \"a2589bf9-0b04-4362-22b6-08db08c38499\",\n                    \"7621a207-5591-4d3d-bb84-08db08c3a957\"\n                ]\n            },\n            {\n                \"@odata.type\": \"#microsoft.graph.security.mailClusterEvidence\",\n                \"createdDateTime\": \"2023-02-07T08:22:43.8333333Z\",\n                \"verdict\": \"unknown\",\n                \"remediationStatus\": \"none\",\n                \"remediationStatusDetails\": null,\n                \"roles\": [],\n                \"tags\": [],\n                \"clusterBy\": \"Subject;P2SenderDomain;AntispamDirection;ContentType\",\n                \"clusterByValue\": \"Azure AD Identity Protection Weekly Digest;microsoft.com;1;1\",\n                \"query\": \"( (( (Subject:\\\"Azure AD Identity Protection Weekly Digest\\\") ) AND ( (P2SenderDomain:\\\"microsoft.com\\\") ) AND ( (AntispamDirection:\\\"1\\\") ) AND ( (ContentType: 1) )) AND NOT(XmiInfoTenantPolicyFinalVerdictSource:PhishEdu) AND NOT(XmiInfoTenantPolicyFinalVerdictSource:SecOps))\",\n                \"urn\": \"urn:MailClusterEntity:a5cf10c197d74bb7483e07a270882349\",\n                \"emailCount\": 26,\n                \"networkMessageIds\": [\n                    \"c494ba03-f429-47b8-1092-08dafe02771f\",\n                    \"31e0cabb-214d-4a61-b25e-08dafe027601\",\n                    \"e4b3594b-a9f4-494f-ecc2-08dafe027639\",\n                    \"2c1f7fe9-7c7b-4672-74ef-08dafe02776b\",\n                    \"a277844c-30b1-4ea8-7383-08dafe027537\",\n                    \"23f63136-e66b-4cf0-e5ef-08dafe027710\",\n                    \"55835928-4410-4c3b-0f76-08dafe0275f5\",\n                    \"ae0e3916-4ee6-47ca-a462-08dafe027650\",\n                    \"766dee24-1dcc-40a6-eae5-08dafe027700\",\n                    \"bbcce7f0-2971-4ef3-57b3-08dafe027870\",\n                    \"e8467d9e-abe1-42ab-68be-08dafe027637\",\n                    \"8f868e92-9184-4328-2b68-08dafe0277e7\",\n                    \"17d3a80d-7ae5-4f91-c166-08dafe02776b\",\n                    \"6e838777-cc87-4f11-0f6e-08db08c400f3\",\n                    \"d0c64095-f52c-4a46-a20e-08db08c3f337\",\n                    \"292a5a81-9aec-4283-6bee-08db08c3bca3\",\n                    \"638a849d-1cab-4666-73ce-08db08c34b44\",\n                    \"d29c52c1-2e12-4aeb-b5a3-08db08c3fdf3\",\n                    \"4d1ea8d4-554e-449d-871e-08db08c3d7b4\",\n                    \"4b1a3aa2-7cf4-4e83-8254-08db08c3e004\",\n                    \"da6da7a2-654a-4e3a-b806-08db08c44996\",\n                    \"ea184916-2f27-4a3f-69aa-08db08c4b2db\",\n                    \"a2589bf9-0b04-4362-22b6-08db08c38499\",\n                    \"7621a207-5591-4d3d-bb84-08db08c3a957\",\n                    \"ea442815-c313-471c-3068-08db08c42807\",\n                    \"79d05a8e-6770-43d2-2da7-08db08c3b269\"\n                ]\n            },\n            {\n                \"@odata.type\": \"#microsoft.graph.security.mailClusterEvidence\",\n                \"createdDateTime\": \"2023-02-07T08:22:43.8333333Z\",\n                \"verdict\": \"unknown\",\n                \"remediationStatus\": \"none\",\n                \"remediationStatusDetails\": null,\n                \"roles\": [],\n                \"tags\": [],\n                \"clusterBy\": \"BodyFingerprintBin1;P2SenderDomain;ContentType\",\n                \"clusterByValue\": \"2632856822;microsoft.com;1\",\n                \"query\": \"( (( (BodyFingerprintBin1:\\\"2632856822\\\") ) AND ( (P2SenderDomain:\\\"microsoft.com\\\") ) AND ( (ContentType: 1) )) AND NOT(XmiInfoTenantPolicyFinalVerdictSource:PhishEdu) AND NOT(XmiInfoTenantPolicyFinalVerdictSource:SecOps))\",\n                \"urn\": \"urn:MailClusterEntity:aebc38e0efea683ae0b982ac7996c8de\",\n                \"emailCount\": 26,\n                \"networkMessageIds\": [\n                    \"31e0cabb-214d-4a61-b25e-08dafe027601\",\n                    \"55835928-4410-4c3b-0f76-08dafe0275f5\",\n                    \"c494ba03-f429-47b8-1092-08dafe02771f\",\n                    \"a277844c-30b1-4ea8-7383-08dafe027537\",\n                    \"ae0e3916-4ee6-47ca-a462-08dafe027650\",\n                    \"e8467d9e-abe1-42ab-68be-08dafe027637\",\n                    \"766dee24-1dcc-40a6-eae5-08dafe027700\",\n                    \"bbcce7f0-2971-4ef3-57b3-08dafe027870\",\n                    \"e4b3594b-a9f4-494f-ecc2-08dafe027639\",\n                    \"2c1f7fe9-7c7b-4672-74ef-08dafe02776b\",\n                    \"23f63136-e66b-4cf0-e5ef-08dafe027710\",\n                    \"8f868e92-9184-4328-2b68-08dafe0277e7\",\n                    \"17d3a80d-7ae5-4f91-c166-08dafe02776b\",\n                    \"292a5a81-9aec-4283-6bee-08db08c3bca3\",\n                    \"d0c64095-f52c-4a46-a20e-08db08c3f337\",\n                    \"4b1a3aa2-7cf4-4e83-8254-08db08c3e004\",\n                    \"d29c52c1-2e12-4aeb-b5a3-08db08c3fdf3\",\n                    \"6e838777-cc87-4f11-0f6e-08db08c400f3\",\n                    \"638a849d-1cab-4666-73ce-08db08c34b44\",\n                    \"4d1ea8d4-554e-449d-871e-08db08c3d7b4\",\n                    \"ea184916-2f27-4a3f-69aa-08db08c4b2db\",\n                    \"a2589bf9-0b04-4362-22b6-08db08c38499\",\n                    \"da6da7a2-654a-4e3a-b806-08db08c44996\",\n                    \"7621a207-5591-4d3d-bb84-08db08c3a957\",\n                    \"ea442815-c313-471c-3068-08db08c42807\",\n                    \"79d05a8e-6770-43d2-2da7-08db08c3b269\"\n                ]\n            },\n            {\n                \"@odata.type\": \"#microsoft.graph.security.mailClusterEvidence\",\n                \"createdDateTime\": \"2023-02-07T08:22:43.8333333Z\",\n                \"verdict\": \"unknown\",\n                \"remediationStatus\": \"none\",\n                \"remediationStatusDetails\": null,\n                \"roles\": [],\n                \"tags\": [],\n                \"clusterBy\": \"BodyFingerprintBin1;SenderIp;ContentType\",\n                \"clusterByValue\": \"2632856822;20.51.6.32;1\",\n                \"query\": \"( (( (BodyFingerprintBin1:\\\"2632856822\\\") ) AND ( (SenderIp:\\\"20.51.6.32\\\") ) AND ( (ContentType: 1) )) AND NOT(XmiInfoTenantPolicyFinalVerdictSource:PhishEdu) AND NOT(XmiInfoTenantPolicyFinalVerdictSource:SecOps))\",\n                \"urn\": \"urn:MailClusterEntity:00a87ebadb8bbe1c93bd9085d0f40c59\",\n                \"emailCount\": 6,\n                \"networkMessageIds\": [\n                    \"d0c64095-f52c-4a46-a20e-08db08c3f337\",\n                    \"d29c52c1-2e12-4aeb-b5a3-08db08c3fdf3\",\n                    \"6e838777-cc87-4f11-0f6e-08db08c400f3\",\n                    \"4d1ea8d4-554e-449d-871e-08db08c3d7b4\",\n                    \"a2589bf9-0b04-4362-22b6-08db08c38499\",\n                    \"7621a207-5591-4d3d-bb84-08db08c3a957\"\n                ]\n            },\n            {\n                \"@odata.type\": \"#microsoft.graph.security.ipEvidence\",\n                \"createdDateTime\": \"2023-02-07T08:22:43.8333333Z\",\n                \"verdict\": \"unknown\",\n                \"remediationStatus\": \"none\",\n                \"remediationStatusDetails\": null,\n                \"roles\": [],\n                \"tags\": [],\n                \"ipAddress\": \"20.51.6.32\",\n                \"countryLetterCode\": null\n            }\n        ]\n    }]"
+              },
+              "status": null,
+              "top": "200",
+              "left": "580",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "987f5653-fdd4-41a7-be73-3d6bea778f39"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Data Only For Mapping",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Yes,For Mapping",
+                    "step_iri": "/api/3/workflow_steps/987f5653-fdd4-41a7-be73-3d6bea778f39",
+                    "condition": "{{ vars.request.env_setup == true }}",
+                    "step_name": "Return Sample Data"
+                  },
+                  {
+                    "option": "No,For Ingestion",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/e3e641e3-2e5b-46a0-aeb0-ed147dca2c8b",
+                    "step_name": "Fetch Microsoft Defender Office 365 Alerts"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "420",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "9ca3a998-7179-4426-b0a3-474667e7ffd4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Configuration",
+              "description": null,
+              "arguments": {
+                "top": "",
+                "query": "",
+                "status": "",
+                "severity": "",
+                "determination": "",
+                "pullTimeMacro": "MicrosoftDefenderForOffice365LastPullTime_{{vars['audit_info']['cyops_playbook_iri'].split('/')[-1].replace('-','_')}}",
+                "classification": "",
+                "alerts_status_map": "{'unknownFutureValue': {{'AlertStatus'| picklist('Pending')}},\n'new': {{'AlertStatus'| picklist('Open') }}, \n'inProgress': {{'AlertStatus'| picklist('Investigating') }}, \n'resolved': {{'AlertStatus'| picklist('Closed') }}}",
+                "alerts_severity_map": "{'low': {{'Severity'| picklist('Low')}},'medium': {{'Severity'| picklist('Medium') }}, 'high': {{'Severity'| picklist('High') }}, 'informational': {{'Severity'| picklist('Minimal') }}}",
+                "fetch_alerts_in_last_X_minutes": 10
+              },
+              "status": null,
+              "top": "120",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "9d122d64-242b-4a00-905d-eb8c09b46489"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Macro Value",
+              "description": null,
+              "arguments": {
+                "params": {
+                  "iri": "/api/wf/api/dynamic-variable/?name={{vars.pullTimeMacro}}",
+                  "body": "",
+                  "method": "GET"
+                },
+                "version": "3.2.3",
+                "connector": "cyops_utilities",
+                "operation": "make_cyops_request",
+                "operationTitle": "FSR: Make FortiSOAR API Call",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "220",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "a520a856-dae7-4e32-8cfe-b6423dd7c9ef"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Result",
+              "description": null,
+              "arguments": {
+                "macro_name": "{{vars.pullTimeMacro}}",
+                "updated_last_pull_time": "{{vars.curr_timestamp}}"
+              },
+              "status": null,
+              "top": "580",
+              "left": "1480",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "c6096ca1-4310-497e-bb5d-33f9ffff5e87"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Fetch Microsoft Defender Office 365 Alerts",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Defender For Office 365",
+                "config": "1b268a65-4be6-4732-9da3-3ef87d496d74",
+                "params": {
+                  "$top": "{{vars.top}}",
+                  "$skip": "",
+                  "query": "{% if (vars.query | length) > 0%}{{vars.query}} and createdDateTime gt {{vars.last_pull_time}}{% endif %}",
+                  "status": "{{vars.status}}",
+                  "category": "{{vars.category}}",
+                  "end_date": "{{vars.curr_timestamp | replace(\" \",\"\")}}",
+                  "severity": "{{vars.severity}}",
+                  "start_date": "{% if (vars.query | length) == 0%}{{vars.last_pull_time}}{% endif %}",
+                  "determination": "{{vars.determination}}",
+                  "classification": "{{vars.classification}}",
+                  "last_modified_date": ""
+                },
+                "version": "1.1.0",
+                "connector": "microsoft-defender-office-365",
+                "operation": "list_alerts",
+                "operationTitle": "List Alerts",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "580",
+              "left": "580",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "e3e641e3-2e5b-46a0-aeb0-ed147dca2c8b"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Create Record -> Set Result",
+              "targetStep": "/api/3/workflow_steps/c6096ca1-4310-497e-bb5d-33f9ffff5e87",
+              "sourceStep": "/api/3/workflow_steps/06342f7d-177f-4076-b6cc-ce5040f2e606",
+              "label": null,
+              "isExecuted": false,
+              "uuid": "28f1fe18-8d5c-44e1-af05-7c0ed25f1606"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Is Data Only For Mapping -> Fetch Microsoft Defender Office 365 Alerts",
+              "targetStep": "/api/3/workflow_steps/e3e641e3-2e5b-46a0-aeb0-ed147dca2c8b",
+              "sourceStep": "/api/3/workflow_steps/9ca3a998-7179-4426-b0a3-474667e7ffd4",
+              "label": "No,For Ingestion",
+              "isExecuted": false,
+              "uuid": "2d32c71e-dbfe-4276-936b-cb816f218a40"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Is Data Only For Mapping -> Return Sample Data",
+              "targetStep": "/api/3/workflow_steps/987f5653-fdd4-41a7-be73-3d6bea778f39",
+              "sourceStep": "/api/3/workflow_steps/9ca3a998-7179-4426-b0a3-474667e7ffd4",
+              "label": "Yes,For Mapping",
+              "isExecuted": false,
+              "uuid": "2eb15868-433b-4063-a167-bafaca0ddb7c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Configuration -> Get Macro Value",
+              "targetStep": "/api/3/workflow_steps/a520a856-dae7-4e32-8cfe-b6423dd7c9ef",
+              "sourceStep": "/api/3/workflow_steps/9d122d64-242b-4a00-905d-eb8c09b46489",
+              "label": null,
+              "isExecuted": false,
+              "uuid": "38778f9c-396a-4b52-88e8-55ca23a78809"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Record Current Time -> Create Record",
+              "targetStep": "/api/3/workflow_steps/06342f7d-177f-4076-b6cc-ce5040f2e606",
+              "sourceStep": "/api/3/workflow_steps/39c5ac31-d0e7-4836-969e-802ce8be9c6e",
+              "label": null,
+              "isExecuted": false,
+              "uuid": "7c77a6ab-aefe-40af-a260-fa55a19e06aa"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Configuration",
+              "targetStep": "/api/3/workflow_steps/9d122d64-242b-4a00-905d-eb8c09b46489",
+              "sourceStep": "/api/3/workflow_steps/731b8a9d-6f25-41e6-8ab4-a33ed8916c34",
+              "label": null,
+              "isExecuted": false,
+              "uuid": "a31f8f4a-4fc2-4a13-be56-ba460cb6d253"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Time Configuration -> Is Data Only For Mapping",
+              "targetStep": "/api/3/workflow_steps/9ca3a998-7179-4426-b0a3-474667e7ffd4",
+              "sourceStep": "/api/3/workflow_steps/5ba735a7-35a1-4809-a49c-0fdc45f2cff6",
+              "label": null,
+              "isExecuted": false,
+              "uuid": "ba37d68f-0b26-43b3-9c61-8ed265b15dd2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Fetch Microsoft Defender Office 365 Alerts -> Set Result",
+              "targetStep": "/api/3/workflow_steps/39c5ac31-d0e7-4836-969e-802ce8be9c6e",
+              "sourceStep": "/api/3/workflow_steps/e3e641e3-2e5b-46a0-aeb0-ed147dca2c8b",
+              "label": null,
+              "isExecuted": false,
+              "uuid": "cb30d1a5-7eaa-4493-88c4-52323da684be"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Macro Value -> Set Time Configuration",
+              "targetStep": "/api/3/workflow_steps/5ba735a7-35a1-4809-a49c-0fdc45f2cff6",
+              "sourceStep": "/api/3/workflow_steps/a520a856-dae7-4e32-8cfe-b6423dd7c9ef",
+              "label": null,
+              "isExecuted": false,
+              "uuid": "d331eb28-18b7-4de4-9162-39e5fe0e697e"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "7b973c33-4074-4eea-bcfc-c5e79b9dbbc3",
+          "id": 3409,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "dataingestion",
+            "create",
+            "fetch",
+            "microsoft-defender-office-365"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Microsoft Defender For Office 365 > Ingest",
+          "aliasName": null,
+          "tag": "#microsoft-defender-for-office-365 #ingest #dataingestion",
+          "description": "This playbook ingest alerts from Microsoft Defender For Office 365 and create/update the macro.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1675924222,
+          "collection": "/api/3/workflow_collections/b5eec755-8a11-4bc9-8ae8-82a7dd382714",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/516d7f83-fd0c-4935-9914-71ad436cfaba",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62",
+              "group": null,
+              "uuid": "516d7f83-fd0c-4935-9914-71ad436cfaba"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Update Last Pull Time",
+              "description": null,
+              "arguments": {
+                "config": "1b268a65-4be6-4732-9da3-3ef87d496d74",
+                "params": {
+                  "macro": "{{vars.steps.Fetch_Alerts.macro_name}}",
+                  "value": "{{vars.steps.Fetch_Alerts.updated_last_pull_time}}"
+                },
+                "version": "3.2.3",
+                "connector": "cyops_utilities",
+                "operation": "updatemacro",
+                "operationTitle": "CyOPs: Update Macro",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "300",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "d02edd7f-5fe6-40f5-aa72-11dfa4eb85f8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Fetch Alerts",
+              "description": null,
+              "arguments": {
+                "arguments": [],
+                "apply_async": false,
+                "step_variables": [],
+                "workflowReference": "/api/3/workflows/7b973c33-4074-4eea-bcfc-c5e79b9dbbc3"
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
+              "group": null,
+              "uuid": "f9c94a4f-41b8-46a5-a49f-89181b753e33"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Fetch Alerts -> Update Last Pull Time",
+              "targetStep": "/api/3/workflow_steps/d02edd7f-5fe6-40f5-aa72-11dfa4eb85f8",
+              "sourceStep": "/api/3/workflow_steps/f9c94a4f-41b8-46a5-a49f-89181b753e33",
+              "label": null,
+              "isExecuted": false,
+              "uuid": "221c8a36-dfcc-4da1-a4b3-ef652795c357"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Fetch Alerts",
+              "targetStep": "/api/3/workflow_steps/f9c94a4f-41b8-46a5-a49f-89181b753e33",
+              "sourceStep": "/api/3/workflow_steps/516d7f83-fd0c-4935-9914-71ad436cfaba",
+              "label": null,
+              "isExecuted": false,
+              "uuid": "bb5d4cec-4dad-4f1c-9fc2-d1c0e407092e"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "a53c9fd4-cc54-40ce-8616-f579f99a16ca",
+          "id": 3410,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "dataingestion",
+            "ingest",
+            "microsoft-defender-office-365"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Alert",
+          "aliasName": null,
+          "tag": "#Microsoft Defender For Office 365",
+          "description": "Retrieves details for a specific alert from Microsoft Defender For Office 365, based on the alert ID you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/b5eec755-8a11-4bc9-8ae8-82a7dd382714",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/bd99a111-a3b7-43b6-b42b-9b65468719da",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Alert",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Defender For Office 365",
+                "config": "''",
+                "params": {
+                  "id": ""
+                },
+                "version": "1.1.0",
+                "connector": "microsoft-defender-office-365",
+                "operation": "get_alert",
+                "operationTitle": "Get Alert",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0f794f3e-1098-4eb0-85d3-e97737113c7e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "593cc741-e180-4366-8881-711d55d6b6ff",
+                "title": "Microsoft Defender For Office 365: Get Alert",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "bd99a111-a3b7-43b6-b42b-9b65468719da"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Get Alert",
+              "targetStep": "/api/3/workflow_steps/0f794f3e-1098-4eb0-85d3-e97737113c7e",
+              "sourceStep": "/api/3/workflow_steps/bd99a111-a3b7-43b6-b42b-9b65468719da",
+              "label": null,
+              "isExecuted": false,
+              "uuid": "55150e4d-0230-44c5-b81f-fba8be68d3df"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "a6ea7a6f-f375-47ee-a4aa-380da5695e0c",
+          "id": 3407,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-defender-office-365"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "List Alerts",
+          "aliasName": null,
+          "tag": "#Microsoft Defender For Office 365",
+          "description": "Retrieves details for the top recent alerts or alert details for a specific alert from Microsoft Defender For Office 365 based on the filter and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/b5eec755-8a11-4bc9-8ae8-82a7dd382714",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/6da9b96a-55a2-4d38-b04b-9e0b2fda6eb9",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "List Alerts",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Defender For Office 365",
+                "config": "''",
+                "params": {
+                  "status": ""
+                },
+                "version": "1.1.0",
+                "connector": "microsoft-defender-office-365",
+                "operation": "list_alerts",
+                "operationTitle": "List Alerts",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "29a808a8-567a-4873-b10a-80729a708a51"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "c32d65dd-025a-45d8-81a7-43204a3dc5ca",
+                "title": "Microsoft Defender For Office 365: List Alerts",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "6da9b96a-55a2-4d38-b04b-9e0b2fda6eb9"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> List Alerts",
+              "targetStep": "/api/3/workflow_steps/29a808a8-567a-4873-b10a-80729a708a51",
+              "sourceStep": "/api/3/workflow_steps/6da9b96a-55a2-4d38-b04b-9e0b2fda6eb9",
+              "label": null,
+              "isExecuted": false,
+              "uuid": "464f2743-8d35-4ad6-88e6-ed41291dfce1"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "f3adf171-5a87-4499-bfc5-7e9f4f45953c",
+          "id": 3406,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-defender-office-365"
+          ]
+        }
+      ]
+    }
+  ],
+  "exported_tags": [
+    "Microsoft",
+    "microsoft-defender-office-365",
+    "dataingestion",
+    "create",
+    "fetch",
+    "ingest"
+  ]
+}

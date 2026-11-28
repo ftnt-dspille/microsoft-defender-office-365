@@ -1,0 +1,7 @@
+{
+  "operation": "execute_api_request",
+  "status": 403,
+  "source": "live",
+  "error": "Graph 403 S2SUnauthorized: Authorization is required for this report.",
+  "note": "pass-through returns the status as data"
+}

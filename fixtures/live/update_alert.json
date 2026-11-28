@@ -1,0 +1,213 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2/$entity",
+  "id": "da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1",
+  "providerAlertId": "7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1",
+  "incidentId": "1",
+  "status": "inProgress",
+  "severity": "informational",
+  "classification": null,
+  "determination": null,
+  "serviceSource": "microsoftDefenderForEndpoint",
+  "detectionSource": "antivirus",
+  "productName": "Microsoft Defender for Endpoint",
+  "detectorId": "00000000-0000-4000-8000-dc60b3705abc",
+  "tenantId": "00000000-0000-4000-8000-29b5998e341b",
+  "title": "'EICAR_Test_File' malware was prevented",
+  "description": "Malware and unwanted software are undesirable applications that perform annoying, disruptive, or harmful actions on affected machines. Some of these undesirable applications can replicate and spread from one machine to another. Others are able to receive commands from remote attackers and perform activities associated with cyber attacks.\n\nThis detection might indicate that the malware was stopped from delivering its payload. However, it is prudent to check the machine for signs of infection.",
+  "recommendedActions": "Collect artifacts and determine scope\n\u2022\tReview the machine timeline for suspicious activities that may have occurred before and after the time of the alert, and record additional related artifacts (files, IPs/URLs) \n\u2022\tLook for the presence of relevant artifacts on other systems. Identify commonalities and differences between potentially compromised systems.\n\u2022\tSubmit relevant files for deep analysis and review resulting detailed behavioral information.\n\u2022\tSubmit undetected files to the MMPC malware portal\n\nInitiate containment & mitigation \n\u2022\tContact the user to verify intent and initiate local remediation actions as needed.\n\u2022\tUpdate AV signatures and run a full scan. The scan might reveal and remove previously-undetected malware components.\n\u2022\tEnsure that the machine has the latest security updates. In particular, ensure that you have installed the latest software, web browser, and Operating System versions.\n\u2022\tIf credential theft is suspected, reset all relevant users passwords.\n\u2022\tBlock communication with relevant URLs or IPs at the organization\u2019s perimeter.",
+  "category": "Malware",
+  "categories": [
+    "Malware"
+  ],
+  "assignedTo": "fortisoar-lab",
+  "alertWebUrl": "https://security.microsoft.com/alerts/da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1?tid=00000000-0000-4000-8000-29b5998e341b",
+  "incidentWebUrl": "https://security.microsoft.com/incident2/1/overview?tid=00000000-0000-4000-8000-29b5998e341b",
+  "actorDisplayName": null,
+  "threatDisplayName": "Virus:DOS/EICAR_Test_File",
+  "threatFamilyName": "EICAR_Test_File",
+  "mitreTechniques": [],
+  "createdDateTime": "2026-11-25T22:27:45.08Z",
+  "lastUpdateDateTime": "2026-11-28T17:20:03.78Z",
+  "resolvedDateTime": null,
+  "firstActivityDateTime": "2026-11-25T22:26:36.4801299Z",
+  "lastActivityDateTime": "2026-11-26T22:43:42.2021063Z",
+  "systemTags": [],
+  "alertPolicyId": null,
+  "investigationState": "unsupportedAlertType",
+  "comments": [
+    {
+      "comment": "Compromised-user response (approved): revoked all active sessions for user@example.test (risk level high) and blocked 198.51.100.226 by appending it to the Conditional Access IP named location \"fsr-probe-respond-1136dfaf\".",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-28T17:20:01.8384145Z"
+    },
+    {
+      "comment": "Phishing mail purge REJECTED at approval: no mail matching \"SCRATCH-PURGE-REJECT-1795886362\" was deleted. The report stays with the analyst for follow-up.",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-28T17:19:43.4900815Z"
+    },
+    {
+      "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"SCRATCH-PURGE-APPROVE-1795886335\"; 0 deletions failed.",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-28T17:19:11.8628207Z"
+    },
+    {
+      "comment": "Live verification of add_alert_comment on 4.0.0",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-28T16:51:39.7758977Z"
+    },
+    {
+      "comment": "Lab verification comment (connector 4.0.0)",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-28T16:50:40.8503818Z"
+    },
+    {
+      "comment": "Phishing mail purge REJECTED at approval: no mail matching \"SCRATCH-PURGE-REJ-133449\" was deleted. The report stays with the analyst for follow-up.",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-28T13:36:17.4200802Z"
+    },
+    {
+      "comment": "Phishing mail purge (approved, partial): deleted 1 message(s) matching \"SCRATCH-PURGE-RACE-133449\"; 1 deletion(s) failed and need follow-up (typically already-purged copies answering 404).",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-28T13:35:56.3252894Z"
+    },
+    {
+      "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"SCRATCH-PURGE-OK-133449\" across 2 matched message(s); 0 deletions failed.",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-28T13:35:31.85726Z"
+    },
+    {
+      "comment": "Compromised-user response REJECTED at approval: sessions for user@example.test were NOT revoked and 198.51.100.226 was NOT blocked. The report stays with the analyst for follow-up.",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-28T13:35:07.6108265Z"
+    },
+    {
+      "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for user@example.test (risk level high). 198.51.100.226 was NOT blocked - no IP named location named \"Scratch missing location\" exists (or the match is not an IP location); create it and re-run to block the IP.",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-28T13:34:57.2378705Z"
+    },
+    {
+      "comment": "Compromised-user response (approved): revoked all active sessions for user@example.test (risk level high) and blocked 198.51.100.226 by appending it to the Conditional Access IP named location \"Lab blocked ranges\".",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-28T13:34:11.9752007Z"
+    },
+    {
+      "comment": "Defender incident 1 ('EICAR_Test_File' malware was prevented): response REJECTED at approval. The incident was left open; no IPs were blocked and no sessions were revoked. See SOAR alert /api/3/alerts/00000000-0000-4000-8000-941a9ae8c51d.",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-28T13:12:44.1343905Z"
+    },
+    {
+      "comment": "Defender incident 1 ('EICAR_Test_File' malware was prevented): response REJECTED at approval. The incident was left open; no IPs were blocked and no sessions were revoked. See SOAR alert /api/3/alerts/00000000-0000-4000-8000-b8917eb2d11a.",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-28T13:09:23.2730521Z"
+    },
+    {
+      "comment": "Defender incident 1 ('EICAR_Test_File' malware was prevented): response REJECTED at approval. The incident was left open; no IPs were blocked and no sessions were revoked. See SOAR alert /api/3/alerts/00000000-0000-4000-8000-861ff2babeb0.",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-27T20:14:01.6488339Z"
+    },
+    {
+      "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"Your password expires today - verify now\" across 2 matched message(s); 0 deletions failed.",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-26T22:38:38.6085935Z"
+    },
+    {
+      "comment": "Phishing mail purge (approved, partial): deleted 1 message(s) matching \"Your password expires today - verify now\"; 1 deletion(s) failed and need follow-up (typically already-purged copies answering 404).",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-26T22:36:08.8607326Z"
+    },
+    {
+      "comment": "Phishing mail purge REJECTED at approval: no mail matching \"Your password expires today - verify now\" was deleted. The report stays with the analyst for follow-up.",
+      "createdByDisplayName": "API Action",
+      "createdDateTime": "2026-11-26T22:35:07.2253619Z"
+    }
+  ],
+  "customDetails": {},
+  "evidence": [
+    {
+      "@odata.type": "#microsoft.graph.security.deviceEvidence",
+      "createdDateTime": "2026-11-25T22:27:45.21Z",
+      "verdict": "suspicious",
+      "remediationStatus": "active",
+      "remediationStatusDetails": null,
+      "roles": [],
+      "detailedRoles": [
+        "PrimaryDevice"
+      ],
+      "tags": [],
+      "firstSeenDateTime": "2026-11-25T22:19:45.444097Z",
+      "mdeDeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+      "azureAdDeviceId": null,
+      "deviceDnsName": "WIN-LA4M98J7VSJ",
+      "hostName": "WIN-LA4M98J7VSJ",
+      "ntDomain": null,
+      "dnsDomain": null,
+      "osPlatform": "WindowsServer2022",
+      "osBuild": 20348,
+      "version": "21H2",
+      "healthStatus": "active",
+      "riskScore": "informational",
+      "rbacGroupId": 0,
+      "rbacGroupName": null,
+      "onboardingStatus": "onboarded",
+      "defenderAvStatus": "unknown",
+      "lastIpAddress": "198.51.100.94",
+      "lastExternalIpAddress": "198.51.100.212",
+      "ipInterfaces": [
+        "198.51.100.94",
+        "fe80::e98b:7208:efd0:d959"
+      ],
+      "vmMetadata": null,
+      "loggedOnUsers": [],
+      "resourceAccessEvents": []
+    },
+    {
+      "@odata.type": "#microsoft.graph.security.fileEvidence",
+      "createdDateTime": "2026-11-25T22:27:45.21Z",
+      "verdict": "malicious",
+      "remediationStatus": "prevented",
+      "remediationStatusDetails": null,
+      "roles": [],
+      "detailedRoles": [],
+      "tags": [],
+      "detectionStatus": "prevented",
+      "mdeDeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+      "fileDetails": {
+        "sha1": "3395856ce81f2b7382dee72602f798b642f14140",
+        "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+        "md5": "44d88612fea8a8f36de82e1278abb02f",
+        "sha256Ac": null,
+        "fileName": "eicar_test.txt",
+        "filePath": "C:\\Users\\administrator",
+        "fileSize": 68,
+        "filePublisher": null,
+        "signer": null,
+        "issuer": null
+      }
+    },
+    {
+      "@odata.type": "#microsoft.graph.security.fileEvidence",
+      "createdDateTime": "2026-11-26T22:44:57.6433333Z",
+      "verdict": "malicious",
+      "remediationStatus": "prevented",
+      "remediationStatusDetails": null,
+      "roles": [],
+      "detailedRoles": [],
+      "tags": [],
+      "detectionStatus": "prevented",
+      "mdeDeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+      "fileDetails": {
+        "sha1": "3395856ce81f2b7382dee72602f798b642f14140",
+        "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+        "md5": "44d88612fea8a8f36de82e1278abb02f",
+        "sha256Ac": null,
+        "fileName": "eicar_scd_20261126144304.txt",
+        "filePath": "C:\\Users\\administrator",
+        "fileSize": 68,
+        "filePublisher": null,
+        "signer": null,
+        "issuer": null
+      }
+    }
+  ],
+  "additionalData": {}
+}
