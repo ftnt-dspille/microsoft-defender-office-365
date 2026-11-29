@@ -1,0 +1,51 @@
+# Live test for microsoft-defender-office-365-v2, run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`). Credentials come from the app registration in the box
+# configuration "M365 Lab". The seeded alert and analyst come from scratch/seed.json, written by `make seed`.
+# No tenant value is in this file.
+connector: microsoft-defender-office-365-v2
+config: "M365 Lab"
+playbooks:
+  source: playbooks/playbooks.yaml
+  fsrpb_db: .cache/fsr_reference.db
+ops:
+  - op: health_check
+    note: "token plus one alert read"
+  - op: list_alert_choices
+    note: "dropdown"
+  - op: list_alerts
+    params: {top: 5}
+  - op: get_alert
+    params: {alert_id: "${seed:test_alert_id}"}
+  - op: execute_api_request
+    params: {method: GET, endpoint: /security/alerts_v2, query_params: '{"$top": "1"}'}
+  - op: get_alert
+    id: get_alert_missing
+    params: {alert_id: "00000000-0000-0000-0000-000000000000"}
+    expect: error
+    note: "404 is an expected refusal"
+  # Change and revert on the seeded resolved alert. The restore op runs after the change even when it fails,
+  # and it writes back the classification the seed read (not a fixed value).
+  - op: update_alert
+    params: {alert_id: "${seed:test_alert_id}", classification: "Informational, expected activity"}
+    note: "change on the seeded resolved alert"
+  - op: update_alert
+    id: update_alert_restore
+    params: {alert_id: "${seed:test_alert_id}", classification: "${seed:test_alert_classification}"}
+    note: "restore the classification read by the seed"
+branches:
+  - name: none
+    playbook: "Defender O365 - Office alert triage"
+    collection: "SOC Use Cases - Defender for Office 365 v2 (lab)"
+    env: {analyst: "${seed:analyst}"}
+    expect_step: "No Office Alerts"
+    expect_outcome: none
+    timeout: 600
+not_live_testable:
+  - item: "acknowledge branch (high or medium Office alert: In Progress, assigned to the analyst)"
+    reason: "no Office alert in the lab tenant: EICAR and GTUBE test mail was accepted by sendMail but produced no alert in 15 polls. The triage playbook takes the newest New Office alert, so the spec cannot pick the branch; tools/live_sweep.py triage picks it by severity when an alert exists"
+  - item: "log branch (low or informational Office alert: Log For Review)"
+    reason: "same tenant gap as the acknowledge branch; tools/live_sweep.py triage runs it when a low or informational Office alert is the newest New one"
+  - item: "creating Office alerts with test mail (EICAR and GTUBE)"
+    reason: "sends mail to a lab mailbox and polls for up to 15 minutes; a tenant side effect, not a harness step. tools/live_sweep.py mail does it and writes a local log only"
+  - item: "HTTP 401, 403 and 429 from Microsoft Graph"
+    reason: "the lab configuration holds one working app registration; a bad secret or a token without SecurityAlert scope needs a second configuration, and throttling cannot be forced. The offline suite in tests/ covers these shapes against the loopback fake (labelled where synthetic)"

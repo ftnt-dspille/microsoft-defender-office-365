@@ -1,58 +1,93 @@
 {
   "connector": "microsoft-defender-office-365-v2",
   "version": "2.0.0",
+  "ops_total": 8,
   "ops": [
     {
       "op": "health_check",
       "version": "2.0.0",
-      "status": "pass"
+      "status": "ok",
+      "note": "token plus one alert read",
+      "ref": "op:1"
     },
     {
       "op": "list_alert_choices",
       "version": "2.0.0",
-      "status": "pass"
+      "status": "ok",
+      "note": "dropdown",
+      "ref": "op:2"
     },
     {
       "op": "list_alerts",
       "version": "2.0.0",
-      "status": "pass"
+      "status": "ok",
+      "note": null,
+      "ref": "op:3"
     },
     {
       "op": "get_alert",
       "version": "2.0.0",
-      "status": "pass"
+      "status": "ok",
+      "note": null,
+      "ref": "op:4"
     },
     {
       "op": "execute_api_request",
       "version": "2.0.0",
-      "status": "pass"
+      "status": "ok",
+      "note": null,
+      "ref": "op:5"
+    },
+    {
+      "op": "get_alert",
+      "version": "2.0.0",
+      "status": "expected-error",
+      "note": "404 is an expected refusal",
+      "ref": "op:6",
+      "id": "get_alert_missing"
     },
     {
       "op": "update_alert",
       "version": "2.0.0",
-      "status": "pass"
+      "status": "ok",
+      "note": "change on the seeded resolved alert",
+      "ref": "op:7"
+    },
+    {
+      "op": "update_alert",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": "restore the classification read by the seed",
+      "ref": "op:8",
+      "id": "update_alert_restore"
     }
   ],
   "branches": [
     {
-      "playbook": "Defender O365 - Office alert triage",
       "branch": "none",
-      "status": "pass",
-      "run_pk": "499969"
+      "version": "2.0.0",
+      "status": "finished",
+      "expected_outcome": "none",
+      "result": "live",
+      "ref": "run:1"
+    }
+  ],
+  "not_live_testable": [
+    {
+      "item": "acknowledge branch (high or medium Office alert: In Progress, assigned to the analyst)",
+      "reason": "no Office alert in the lab tenant: EICAR and GTUBE test mail was accepted by sendMail but produced no alert in 15 polls. The triage playbook takes the newest New Office alert, so the spec cannot pick the branch; tools/live_sweep.py triage picks it by severity when an alert exists"
     },
     {
-      "playbook": "Defender O365 - Office alert triage",
-      "branch": "acknowledge",
-      "status": "blocked",
-      "run_pk": null,
-      "reason": "the EICAR and GTUBE test messages were accepted by sendMail, and no Office alert appeared in 15 polls at 60 s intervals; the lab tenant produces none from these messages"
+      "item": "log branch (low or informational Office alert: Log For Review)",
+      "reason": "same tenant gap as the acknowledge branch; tools/live_sweep.py triage runs it when a low or informational Office alert is the newest New one"
     },
     {
-      "playbook": "Defender O365 - Office alert triage",
-      "branch": "log",
-      "status": "blocked",
-      "run_pk": null,
-      "reason": "the EICAR and GTUBE test messages were accepted by sendMail, and no Office alert appeared in 15 polls at 60 s intervals; the lab tenant produces none from these messages"
+      "item": "creating Office alerts with test mail (EICAR and GTUBE)",
+      "reason": "sends mail to a lab mailbox and polls for up to 15 minutes; a tenant side effect, not a harness step. tools/live_sweep.py mail does it and writes a local log only"
+    },
+    {
+      "item": "HTTP 401, 403 and 429 from Microsoft Graph",
+      "reason": "the lab configuration holds one working app registration; a bad secret or a token without SecurityAlert scope needs a second configuration, and throttling cannot be forced. The offline suite in tests/ covers these shapes against the loopback fake (labelled where synthetic)"
     }
   ]
 }
