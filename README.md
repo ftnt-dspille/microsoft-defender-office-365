@@ -32,3 +32,25 @@ The pass-through needs whatever the endpoint requires (Graph names the missing p
 - `playbooks/playbooks.yaml` is the source; `python3 playbooks/build.py` compiles `playbooks.json`.
 - `scripts/package.sh` builds the `.tgz` bundle.
 - `reference/stock-1.0.0/` is the 1.1.0 connector, read-only, for comparison.
+
+## Setting up a test environment
+
+1. Tenant and licences. Defender for Office 365 Plan 1 at least. The lab used a Microsoft 365 E5 trial. Turn on
+   the Standard preset in the Defender portal (Email & collaboration > Policies & rules > Threat policies >
+   Preset security policies, Standard, then "Manage protection settings" and apply to all users). Until it
+   is on, the policy buttons stay disabled.
+2. Entra ID > App registrations > New registration (single tenant). Certificates & secrets > New client
+   secret.
+3. API permissions > Microsoft Graph > Application permissions: `SecurityAlert.Read.All` for reads and
+   `SecurityAlert.ReadWrite.All` for updates. Grant admin consent.
+4. Configure the connector with Tenant ID, Client ID, Client Secret, Verify SSL on, and run Health Check.
+5. Seed alerts. `tools/live_sweep.py mail` sends the standard EICAR and GTUBE test messages to a lab mailbox.
+   Defender for Office 365 flags them, so the alerts can be read back. `tools/live_runs.py` runs each
+   playbook branch on the box.
+6. Offline tests: `python3 -m venv .venv`, `.venv/bin/pip install -r requirements.txt pytest pydantic pyyaml`, then
+   `.venv/bin/python -m pytest -q tests`. No network is used.
+7. Live runs: `tools/live_sweep.py ops` runs every operation at the current version and `tools/live_sweep.py
+   branches` runs each playbook branch. Both record results in `docs/live-record.json`.
+8. Known limits. All six operations ran live. The acknowledge and log branches were not proven: EICAR and
+   GTUBE test mail did not produce an Office alert in the lab, so those branches have no live run. Do not ship
+   them as proven.
