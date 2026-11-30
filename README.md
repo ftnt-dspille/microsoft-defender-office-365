@@ -57,7 +57,7 @@ read. The restore runs even when the change fails.
 ## Data Ingestion Wizard (scheduled)
 
 `ingestion_supported` is true, with the `scheduled` mode. The collection "Sample - Microsoft Defender for Office 365 v2
-Ingestion - 2.0.1" (in `playbooks/playbooks.json`, generated into `playbooks/ingestion.yaml`) pulls Office alerts and
+Ingestion - 2.0.2" (in `playbooks/playbooks.json`, generated into `playbooks/ingestion.yaml`) pulls Office alerts and
 writes each one as a FortiSOAR alert:
 
 - **Fetch** runs `list_alerts` with `service_source` `microsoftDefenderForOffice365`, the OData filter

@@ -15,6 +15,7 @@ PY ?= python3
 PYTHON := $(VENV)/bin/python
 PYFSR ?= pyfsr
 COV_MIN ?= 80
+DEFENDER_PROTECTED_PREFIXES ?= bob
 INSTANCE ?=
 LIVE_ENV ?=
 
@@ -38,7 +39,7 @@ test: setup
 
 seed: setup
 	@test -n "$(INSTANCE)" || { echo "usage: make seed INSTANCE=<pyfsr-alias>" >&2; exit 2; }
-	$(ENVRUN) env PYFSR_INSTANCE=$(INSTANCE) $(PYTHON) tools/seed_defender.py --instance $(INSTANCE)
+	$(ENVRUN) env PYFSR_INSTANCE=$(INSTANCE) DEFENDER_PROTECTED_PREFIXES="$(DEFENDER_PROTECTED_PREFIXES)" $(PYTHON) tools/seed_defender.py --instance $(INSTANCE)
 
 live: setup
 	@test -n "$(INSTANCE)" || { echo "usage: make live INSTANCE=<pyfsr-alias>" >&2; exit 2; }

@@ -22,7 +22,7 @@ from dfo_v2.typed.models import ListAlertsIn
 INGESTION_YAML = REPO / "playbooks" / "ingestion.yaml"
 PLAYBOOKS_JSON = REPO / "playbooks" / "playbooks.json"
 CONNECTOR = "microsoft-defender-office-365-v2"
-INGEST_COLLECTION = "Sample - Microsoft Defender for Office 365 v2 Ingestion - 2.0.1"
+INGEST_COLLECTION = "Sample - Microsoft Defender for Office 365 v2 Ingestion - 2.0.2"
 INIT = ">> Microsoft Defender for Office 365 v2 > Init Macros"
 FETCH = "> Microsoft Defender for Office 365 v2 > Fetch"
 INGEST = "Microsoft Defender for Office 365 v2 > Ingest"
@@ -248,18 +248,19 @@ def test_window_at_or_over_maximum_records_per_run_fails_the_run():
 
 
 def test_window_from_starts_from_the_watermark_when_one_exists_and_the_backfill_on_a_cold_start():
-    """window_from reads the stored watermark; a cold start (no macro, or '0') falls back to the backfill."""
+    """window_from reads the watermark the Configuration step passed as last_pull_time; a cold
+    start (no macro, or '0') leaves last_pull_time empty and falls back to the backfill."""
     window = _step(FETCH, "Set Time Configuration")["vars"]["window_from"]
     env = _env()
     env.globals["arrow"] = _FakeArrow()
 
-    def render(lookup):
+    def render(last_pull_time):
         return env.from_string(window).render(
-            vars={"request": {"env_setup": False}, "backfill_days": "7", "steps": {"Get_Macro_Value": lookup}}
+            vars={"last_pull_time": last_pull_time, "backfill_days": "7"}
         ).strip()
 
-    assert render({"data": {"hydra:member": [{"value": "2026-01-01T12:00:00Z"}]}}) == "2026-01-01T12:00:00Z"
-    assert render({"data": {"hydra:member": []}}) == "BACKFILL"
+    assert render("2026-01-01T12:00:00Z") == "2026-01-01T12:00:00Z"
+    assert render("") == "BACKFILL"
 
 
 class _FakeArrow:

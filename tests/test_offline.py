@@ -101,6 +101,30 @@ def test_forbidden_is_a_connector_error_with_the_status(fake, config, ops, conne
         ops.list_alerts(config, {}, connector_info)
 
 
+def test_missing_scope_403_refreshes_the_token_once_and_retries(fake, config, ops, connector_info):
+    # A token minted before a consent change: the app holds the permission but the cached
+    # token lacks it, and Graph names the missing permission in the 403 body.
+    config.update({"access_token": "tok-old", "token_scope": auth.GRAPH_SCOPE, "expires_on": 9e12})
+    fake.valid_tokens.add("tok-old")  # the cached token itself is accepted; only its scope is stale
+    fake.fail_next_api = [(403, {"error": {
+        "code": "InvalidPermissions",
+        "message": "Provided authorization token does not contain valid permissions for the API"}})]
+    assert ops.list_alerts(config, {}, connector_info)
+    assert fake.tokens_issued == 1 and config["access_token"] != "tok-old"
+    assert saved_configs, "the refreshed token is written back to the configuration"
+
+
+def test_plain_403_is_not_retried_with_a_refresh(fake, config, ops, connector_info):
+    # Authorization_RequestDenied without the permission marker is a real denial: the app
+    # role is absent, so refreshing the token cannot help.
+    config.update({"access_token": "tok-old", "token_scope": auth.GRAPH_SCOPE, "expires_on": 9e12})
+    fake.valid_tokens.add("tok-old")
+    fake.fail_next_api = [(403, {"error": {"code": "Authorization_RequestDenied", "message": "Insufficient privileges"}})]
+    with pytest.raises(ConnectorError, match="Graph 403 Authorization_RequestDenied"):
+        ops.list_alerts(config, {}, connector_info)
+    assert fake.tokens_issued == 0 and config["access_token"] == "tok-old"
+
+
 def test_bad_client_secret_is_reported_clearly(fake, config, ops, connector_info):
     config["client_secret"] = "wrong"
     with pytest.raises(ConnectorError, match="Entra ID rejected the client credentials"):

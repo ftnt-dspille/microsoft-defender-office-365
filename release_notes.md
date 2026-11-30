@@ -1,5 +1,9 @@
 # microsoft-defender-office-365-v2
 
+## 2.0.2
+
+- A 403 whose body says the token lacks a permission (e.g. "does not contain valid permissions") now refreshes the access token once and retries, alongside the existing 401 refresh - a token minted before a consent change lacks the new permission until it expires. A 403 without the marker (Authorization_RequestDenied "Insufficient privileges": the app role is absent) is not retried.
+
 ## 2.0.1
 
 - Data Ingestion Wizard (scheduled): `ingestion_supported` is true. The collection "Sample - Microsoft Defender for Office 365 v2 Ingestion - 2.0.1" pulls Office alerts with `list_alerts` (service source Defender for Office 365, `lastUpdateDateTime` filter, up to 500 per run) and writes each one as a FortiSOAR alert. The source id is `mdo-` followed by the Graph alert id, so the same alert ingested by the Microsoft Graph API Security v2 connector is a separate record, not an overwrite. The watermark moves only after the alerts are written, and a window of 500 or more alerts fails the run. Status and state are create-only, so triage in FortiSOAR is kept; the description carries the vendor status. The schedule is created disabled.

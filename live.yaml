@@ -22,7 +22,15 @@ ops:
     id: get_alert_missing
     params: {alert_id: "00000000-0000-0000-0000-000000000000"}
     expect: error
+    expect_error: {status: 400, contains: "404"}
     note: "404 is an expected refusal"
+  - op: list_alerts
+    id: list_alerts_bad_secret
+    config: "Defender for Office 365 v2 Bad Secret (lab)"
+    params: {top: 1}
+    expect: error
+    expect_error: {status: 400, contains: "AADSTS7000215"}
+    note: "non-default configuration with a wrong client secret: the token request is refused before any Graph call"
   # Change and revert on the seeded resolved alert. The restore op runs after the change even when it fails,
   # and it writes back the classification the seed read (not a fixed value).
   - op: update_alert
@@ -47,5 +55,5 @@ not_live_testable:
     reason: "same tenant gap as the acknowledge branch; tools/live_sweep.py triage runs it when a low or informational Office alert is the newest New one"
   - item: "creating Office alerts with test mail (EICAR and GTUBE)"
     reason: "sends mail to a lab mailbox and polls for up to 15 minutes; a tenant side effect, not a harness step. tools/live_sweep.py mail does it and writes a local log only"
-  - item: "HTTP 401, 403 and 429 from Microsoft Graph"
-    reason: "the lab configuration holds one working app registration; a bad secret or a token without SecurityAlert scope needs a second configuration, and throttling cannot be forced. The offline suite in tests/ covers these shapes against the loopback fake (labelled where synthetic)"
+  - item: "HTTP 403 and 429 from Microsoft Graph"
+    reason: "the lab app holds the SecurityAlert scope, so a live 403 needs a second app without it; the retry on a missing-permission 403 is proven offline (tests/test_offline.py: the refreshed token is accepted and the call succeeds, a markerless 403 is not retried). Throttling cannot be forced. The live 401 is covered by the bad-secret configuration row"

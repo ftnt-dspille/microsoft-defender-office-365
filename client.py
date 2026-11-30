@@ -1,6 +1,7 @@
 """Thin Microsoft Graph v1.0 client for the Defender for Office 365 connector.
 
-- Bearer token from auth.get_token (refreshed once on 401).
+- Bearer token from auth.get_token (refreshed once on a 401, or on a 403 whose body
+  names a missing permission - a token minted before a consent change).
 - Retries 429 and 503 honouring Retry-After (bounded).
 - Only the Graph host is called; collections follow @odata.nextLink on that host only.
 - Errors become ConnectorError with the HTTP status, the Graph error code and the message.
@@ -53,6 +54,25 @@ def error_text(response: requests.Response) -> str:
 
 
 class GraphClient:
+    # Marker strings a 403 body carries when the cached token predates a consent change: the
+    # app holds the permission but the token was minted without it. A 403 without any marker
+    # (e.g. Authorization_RequestDenied "Insufficient privileges") is a real authorization
+    # denial - the app role is absent, so refreshing cannot help - and is not retried.
+    MISSING_SCOPE_MARKERS = (
+        'required scopes are missing',
+        'does not contain valid permissions',
+        'required roles are missing',
+        'missing application roles',
+        'requires the following permissions',
+    )
+
+    @classmethod
+    def _names_missing_scopes(cls, response: requests.Response) -> bool:
+        if response.status_code != 403:
+            return False
+        text = (response.text or '').lower()
+        return any(marker in text for marker in cls.MISSING_SCOPE_MARKERS)
+
     def __init__(self, config: dict, connector_info: dict | None = None):
         self.config = config
         self.connector_info = connector_info
@@ -74,7 +94,7 @@ class GraphClient:
                                             verify=self.verify)
             except requests.RequestException as error:
                 raise ConnectorError('Graph request failed: {0}'.format(error))
-            if response.status_code == 401 and not refreshed:
+            if (response.status_code == 401 or self._names_missing_scopes(response)) and not refreshed:
                 refreshed = True
                 continue
             if response.status_code in (429, 503) and attempt < MAX_RETRIES:
