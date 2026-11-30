@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "microsoft-defender-office-365-v2"
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 
 CFG = [
     {"name": "tenant_id", "title": "Tenant ID", "type": "text", "required": True,
@@ -119,6 +119,8 @@ def build():
         if name in HIDDEN:
             info["operations"][-1]["visible"] = False
     info["configuration"] = {"fields": CFG}
+    info["ingestion_supported"] = True
+    info["ingestion_modes"] = ["scheduled"]
     info.pop("help_online", None)
     (ROOT / "info.json").write_text(json.dumps(info, indent=2) + "\n")
     print("info.json:", len(info["operations"]), "operations")

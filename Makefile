@@ -4,6 +4,10 @@
 #   make live INSTANCE=<alias>                 live run on one box (instance is required)
 # Credentials for the lab app load from an envrun file (never printed):
 #   make live INSTANCE=<alias> LIVE_ENV=~/path/to/.env.m365
+# Data Ingestion Wizard (scheduled): the collection is generated, compiled, set up disabled, and proven live.
+#   make ingestion-spec                        regenerate playbooks/ingestion.yaml (needs the framework; see README)
+#   make ingestion-setup INSTANCE=<alias>      idempotent: the wizard, schedule disabled
+#   make ingestion INSTANCE=<alias>            live C1 to C4 (never enables the schedule)
 # Setup: see README "Setting up a test environment".
 
 VENV ?= .venv
@@ -16,13 +20,17 @@ LIVE_ENV ?=
 
 ENVRUN := $(if $(LIVE_ENV),envrun $(LIVE_ENV) --,)
 
-.PHONY: setup test seed live
+FSR_FW_PY ?= $(HOME)/PycharmProjects/fsr-playbook-framework/.venv/bin/python
+FSR_FW_SRC ?=
+PYFSR_SRC ?=
+
+.PHONY: setup test seed live ingestion-spec ingestion-setup ingestion
 
 setup: $(VENV)/.installed
 
 $(VENV)/.installed: requirements.txt
 	$(PY) -m venv $(VENV)
-	$(VENV)/bin/pip install -q -r requirements.txt pytest pytest-cov pydantic pyyaml $(PYFSR)
+	$(VENV)/bin/pip install -q -r requirements.txt pytest pytest-cov pydantic pyyaml jinja2 $(PYFSR)
 	@touch $@
 
 test: setup
@@ -35,3 +43,15 @@ seed: setup
 live: setup
 	@test -n "$(INSTANCE)" || { echo "usage: make live INSTANCE=<pyfsr-alias>" >&2; exit 2; }
 	$(ENVRUN) $(PYTHON) -m pyfsr.connector_live --instance $(INSTANCE)
+
+ingestion-spec:
+	@test -n "$(FSR_FW_SRC)" -a -n "$(PYFSR_SRC)" || { echo "usage: make ingestion-spec FSR_FW_SRC=<fsr-playbook-framework checkout> PYFSR_SRC=<pyfsr src>" >&2; exit 2; }
+	PYTHONPATH=$(FSR_FW_SRC):$(PYFSR_SRC) $(FSR_FW_PY) playbooks/ingestion_spec.py
+
+ingestion-setup: setup
+	@test -n "$(INSTANCE)" || { echo "usage: make ingestion-setup INSTANCE=<pyfsr-alias>" >&2; exit 2; }
+	$(ENVRUN) env PYFSR_INSTANCE=$(INSTANCE) $(PYTHON) tools/ingestion_setup.py
+
+ingestion: setup
+	@test -n "$(INSTANCE)" || { echo "usage: make ingestion INSTANCE=<pyfsr-alias>" >&2; exit 2; }
+	$(ENVRUN) env PYFSR_INSTANCE=$(INSTANCE) $(PYTHON) tools/live_ingestion.py $(LIVE_FLAGS)
