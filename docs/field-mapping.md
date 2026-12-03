@@ -1,3 +1,20 @@
+---
+title: 'Field mapping: defender-office-365 ingestion to SOAR alerts'
+category: connectors
+status: reference
+source: hand-written
+topics:
+- field-mapping
+- ingestion
+- data-ingestion
+- alerts
+- defender-office-365
+summary: 'What the defender-office-365 ingestion playbook maps into the FortiSOAR
+  alerts module: mapped fields with the approved type/status maps and sourceId prefixes,
+  the full unmapped vendor-field inventory preserved in sourcedata, and the mapping
+  decisions.'
+---
+
 # Field mapping: Microsoft Defender for Office 365 v2 → SOAR alerts
 
 What the data-ingestion playbook maps from MDO alerts (Graph `alerts_v2` filtered
