@@ -152,8 +152,9 @@ playbooks:
       last_pull_time: '{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data[''hydra:member'']
         or vars.steps.Get_Macro_Value.data[''hydra:member''][0].value == ''0'' %}{% else %}{{ vars.steps.Get_Macro_Value.data[''hydra:member''][0].value
         }}{% endif %}'
-      window_from: '{% if vars.last_pull_time %}{{ vars.last_pull_time }}{% else %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format(''YYYY-MM-DDTHH:mm:ss[Z]'')
-        }}{% endif %}'
+      window_from: '{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data[''hydra:member'']
+        or vars.steps.Get_Macro_Value.data[''hydra:member''][0].value == ''0'' %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format(''YYYY-MM-DDTHH:mm:ss[Z]'')
+        }}{% else %}{{ vars.steps.Get_Macro_Value.data[''hydra:member''][0].value }}{% endif %}'
     next: Fetch
   - name: Fetch
     type: connector
@@ -274,6 +275,9 @@ playbooks:
       severity_map: '{''informational'': {{ ''Severity'' | picklist(''Low'') }}, ''low'': {{ ''Severity''
         | picklist(''Low'') }}, ''medium'': {{ ''Severity'' | picklist(''Medium'') }}, ''high'': {{ ''Severity''
         | picklist(''High'') }}}'
+      type_map: '{''malware'': {{ ''AlertType'' | picklist(''Malware'') }}}'
+      status_map: '{''inprogress'': {{ ''AlertStatus'' | picklist(''Investigating'') }}, ''resolved'':
+        {{ ''AlertStatus'' | picklist(''Closed'') }}}'
     next: Create Record
   - name: Create Record
     type: create_record
@@ -289,18 +293,21 @@ playbooks:
     fields:
       name: '{{ vars.item.title | default(''Untitled alert'') | truncate(250) }}'
       source: Microsoft Defender for Office 365 v2
-      sourceId: '{{ ''mdo-'' ~ (vars.item.id | string) }}'
+      sourceId: mdo-{{ vars.item.id | string }}
       severity: '{{ ((vars.item.severity) | default('''') | string | lower | resolveRange(vars.severity_map))
         or (''Severity'' | picklist(''Medium'')) }}'
       description: Microsoft Defender for Office 365 alert {{ vars.item.id | default('') | string | e
         }}, vendor status {{ vars.item.status | default('unknown') | string | e }}, service {{ vars.item.serviceSource
         | default('unknown') | string | e }}.
       sourcedata: '{{ vars.item | toJSON }}'
+      type: '{{ ((vars.item.category) | default('''') | string | lower | resolveRange(vars.type_map))
+        or (''AlertType'' | picklist(''Suspicious Email'')) }}'
+      status: '{{ ((vars.item.status) | default('''') | string | lower | resolveRange(vars.status_map))
+        or (''AlertStatus'' | picklist(''Open'')) }}'
       state: '{{ "AlertState" | picklist("New") }}'
-      status: '{{ "AlertStatus" | picklist("Open") }}'
       __replace: 'true'
-      __fieldsToUpdate: '{{ [''name'', ''source'', ''sourceId'', ''severity'', ''description'', ''sourcedata'']
-        }}'
+      __fieldsToUpdate: '{{ [''name'', ''source'', ''sourceId'', ''severity'', ''description'', ''sourcedata'',
+        ''type'', ''status''] }}'
     next: Update Last Pull Time
   - name: Update Last Pull Time
     type: connector

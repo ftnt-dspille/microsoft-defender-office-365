@@ -162,17 +162,20 @@ def test_fetch_mock_is_a_list_alerts_output_that_validates():
     assert mock["data"]["items"][0]["serviceSource"] == "microsoftDefenderForOffice365"
 
 
-def test_create_record_upserts_alerts_on_source_id_and_keeps_triage_fields_create_only():
+def test_create_record_upserts_alerts_on_the_prefixed_source_id_and_keeps_state_create_only():
     step = _step(INGEST, "Create Record")
     assert step["module"] == "alerts"
     assert step["is_upsert"] is True
     fields = step["fields"]
+    # mdo- keeps these sourceIds distinct from the Graph API Security v2 connector's records
+    # for the same alert (FortiSOAR alerts.sourceId is unique across sources).
+    assert fields["sourceId"].startswith("mdo-")
     update = ast.literal_eval(fields["__fieldsToUpdate"].strip()[2:-2].strip())
-    assert "state" not in update and "status" not in update
-    assert {"name", "severity", "description", "sourceId", "sourcedata"} <= set(update)
-    # create-only fields are set on create (New and Open) and never on update
+    assert "state" not in update  # the analyst's triage state is never reset
+    assert "status" in update  # the vendor alert lifecycle follows the source
+    assert {"name", "severity", "description", "sourcedata"} <= set(update)
+    # create-only fields are set on create (New) and never on update
     assert _render(fields["state"], vars={}) == "New"
-    assert _render(fields["status"], vars={}) == "Open"
     assert "__bulk" not in (step.get("for_each") or {})
 
 
@@ -248,19 +251,22 @@ def test_window_at_or_over_maximum_records_per_run_fails_the_run():
 
 
 def test_window_from_starts_from_the_watermark_when_one_exists_and_the_backfill_on_a_cold_start():
-    """window_from reads the watermark the Configuration step passed as last_pull_time; a cold
-    start (no macro, or '0') leaves last_pull_time empty and falls back to the backfill."""
+    """window_from reads the watermark macro directly (a set_variable step's sibling vars are
+    not visible to each other, so reading the last_pull_time var here fell back to the
+    backfill on every run); a cold start (no macro, or '0') takes the backfill branch."""
     window = _step(FETCH, "Set Time Configuration")["vars"]["window_from"]
     env = _env()
     env.globals["arrow"] = _FakeArrow()
 
-    def render(last_pull_time):
+    def render(member):
         return env.from_string(window).render(
-            vars={"last_pull_time": last_pull_time, "backfill_days": "7"}
+            vars={"steps": {"Get_Macro_Value": {"data": {"hydra:member": member}}},
+                  "request": {}, "backfill_days": "7"}
         ).strip()
 
-    assert render("2026-01-01T12:00:00Z") == "2026-01-01T12:00:00Z"
-    assert render("") == "BACKFILL"
+    assert render([{"value": "2026-01-01T12:00:00Z"}]) == "2026-01-01T12:00:00Z"
+    assert render([]) == "BACKFILL"
+    assert render([{"value": "0"}]) == "BACKFILL"
 
 
 class _FakeArrow:

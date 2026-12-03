@@ -72,9 +72,19 @@ def build_spec() -> IngestionSpec:
         severity_field="severity",
         severity_map={"informational": "Low", "low": "Low", "medium": "Medium", "high": "High"},
         default_severity="Medium",
-        # Overrides the template's bare id: the mdo- prefix keeps this connector's records distinct from the
-        # Graph API Security v2 connector's records for the same alert (FortiSOAR alerts.sourceId is unique).
-        extra_fields={"sourceId": "{{ '" + SOURCE_ID_PREFIX + "' ~ (vars.item.id | string) }}"},
+        # The mdo- prefix keeps this connector's records distinct from the Graph API Security
+        # v2 connector's records for the same alert (FortiSOAR alerts.sourceId is unique).
+        source_id_prefix=SOURCE_ID_PREFIX,
+        # Email-security alerts: the category is a MITRE stage name (InitialAccess seen);
+        # Malware routes onto its own AlertType item and everything else lands Suspicious
+        # Email, the honest type for an email-security source. The vendor alert lifecycle
+        # moves (inProgress, resolved), so status follows it on update; analyst state stays
+        # create-only, so triage is never reset.
+        type_field="category",
+        type_map={"malware": "Malware"},
+        default_type="Suspicious Email",
+        status_field="status",
+        status_map={"inprogress": "Investigating", "resolved": "Closed"},
         sample_record=SAMPLE_ALERT,
         backfill_days=7,
         max_items=500,

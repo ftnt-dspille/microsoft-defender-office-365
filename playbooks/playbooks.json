@@ -39,7 +39,7 @@
             "analyst"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796076198,
+          "lastModifyDate": 1796328151,
           "collection": "/api/3/workflow_collections/05a08de3-5f87-5b45-9183-18db7e775200",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/39b0fa7d-a976-54c4-a6b8-3264bd4b3b03",
@@ -51,7 +51,11 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "analyst"
+                    "name": "analyst",
+                    "formType": "text",
+                    "label": "Analyst",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "Defender O365 - Office alert triage",
@@ -435,7 +439,7 @@
             "overrideIfNoMatch"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796076198,
+          "lastModifyDate": 1796328151,
           "collection": "/api/3/workflow_collections/583a754a-f956-539b-9953-13ab5de0186a",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/66502bfd-f124-55ca-bfa1-07bdae3d8acf",
@@ -656,7 +660,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796076198,
+          "lastModifyDate": 1796328151,
           "collection": "/api/3/workflow_collections/583a754a-f956-539b-9953-13ab5de0186a",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/67d56ca0-4f2d-5364-8b3a-54767c78dded",
@@ -752,7 +756,7 @@
               "arguments": {
                 "curr_timestamp": "{{ arrow.utcnow().shift(seconds=-60).format('YYYY-MM-DDTHH:mm:ss[Z]') }}",
                 "last_pull_time": "{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data['hydra:member'] or vars.steps.Get_Macro_Value.data['hydra:member'][0].value == '0' %}{% else %}{{ vars.steps.Get_Macro_Value.data['hydra:member'][0].value }}{% endif %}",
-                "window_from": "{% if vars.last_pull_time %}{{ vars.last_pull_time }}{% else %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format('YYYY-MM-DDTHH:mm:ss[Z]') }}{% endif %}"
+                "window_from": "{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data['hydra:member'] or vars.steps.Get_Macro_Value.data['hydra:member'][0].value == '0' %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format('YYYY-MM-DDTHH:mm:ss[Z]') }}{% else %}{{ vars.steps.Get_Macro_Value.data['hydra:member'][0].value }}{% endif %}"
               },
               "status": null,
               "top": "640",
@@ -1068,7 +1072,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796076198,
+          "lastModifyDate": 1796328151,
           "collection": "/api/3/workflow_collections/583a754a-f956-539b-9953-13ab5de0186a",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/3bf4d56e-a7b7-5d4c-842f-9b66df86096b",
@@ -1181,7 +1185,9 @@
               "arguments": {
                 "incident_source_data": "{{ vars.steps.Fetch_Records.data }}",
                 "MicrosoftDefenderforOffice365v2MacroName": "{{ vars.steps.Fetch_Records.MicrosoftDefenderforOffice365v2MacroName }}",
-                "severity_map": "{'informational': {{ 'Severity' | picklist('Low') }}, 'low': {{ 'Severity' | picklist('Low') }}, 'medium': {{ 'Severity' | picklist('Medium') }}, 'high': {{ 'Severity' | picklist('High') }}}"
+                "severity_map": "{'informational': {{ 'Severity' | picklist('Low') }}, 'low': {{ 'Severity' | picklist('Low') }}, 'medium': {{ 'Severity' | picklist('Medium') }}, 'high': {{ 'Severity' | picklist('High') }}}",
+                "type_map": "{'malware': {{ 'AlertType' | picklist('Malware') }}}",
+                "status_map": "{'inprogress': {{ 'AlertStatus' | picklist('Investigating') }}, 'resolved': {{ 'AlertStatus' | picklist('Closed') }}}"
               },
               "status": null,
               "top": "510",
@@ -1199,14 +1205,15 @@
                 "resource": {
                   "name": "{{ vars.item.title | default('Untitled alert') | truncate(250) }}",
                   "source": "Microsoft Defender for Office 365 v2",
-                  "sourceId": "{{ 'mdo-' ~ (vars.item.id | string) }}",
+                  "sourceId": "mdo-{{ vars.item.id | string }}",
                   "severity": "{{ ((vars.item.severity) | default('') | string | lower | resolveRange(vars.severity_map)) or ('Severity' | picklist('Medium')) }}",
                   "description": "Microsoft Defender for Office 365 alert {{ vars.item.id | default('') | string | e }}, vendor status {{ vars.item.status | default('unknown') | string | e }}, service {{ vars.item.serviceSource | default('unknown') | string | e }}.",
                   "sourcedata": "{{ vars.item | toJSON }}",
+                  "type": "{{ ((vars.item.category) | default('') | string | lower | resolveRange(vars.type_map)) or ('AlertType' | picklist('Suspicious Email')) }}",
+                  "status": "{{ ((vars.item.status) | default('') | string | lower | resolveRange(vars.status_map)) or ('AlertStatus' | picklist('Open')) }}",
                   "state": "{{ \"AlertState\" | picklist(\"New\") }}",
-                  "status": "{{ \"AlertStatus\" | picklist(\"Open\") }}",
                   "__replace": "true",
-                  "__fieldsToUpdate": "{{ ['name', 'source', 'sourceId', 'severity', 'description', 'sourcedata'] }}"
+                  "__fieldsToUpdate": "{{ ['name', 'source', 'sourceId', 'severity', 'description', 'sourcedata', 'type', 'status'] }}"
                 },
                 "collection": "/api/3/upsert/alerts",
                 "for_each": {
