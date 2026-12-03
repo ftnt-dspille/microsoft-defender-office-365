@@ -13,19 +13,19 @@ operation by `connector_fetch()`; Create Record is untouched template output).
 | SOAR field | Vendor source | Notes |
 |---|---|---|
 | `name` | `title` | truncated to 250 chars; "Untitled alert" when absent |
-| `sourceId` | `mdo-` ~ `id` | natural upsert key with an explicit `mdo-` prefix (collision-proof across sources) |
+| `sourceId` | `mdo-` ~ `id` | natural upsert key with an explicit `mdo-` prefix (collision-proof across sources), now the template's first-class `source_id_prefix` field rather than an `extra_fields` override |
 | `source` | connector label | "Microsoft Defender for Office 365 v2" |
 | `severity` | `severity` | resolveRange picklist map: `informational→Low, low→Low, medium→Medium, high→High`; unmapped → Medium. The seeded admin-submission alerts are informational and land Low |
 | `description` | composed | alert id, vendor `status`, `serviceSource` |
 | `sourcedata` | full alert JSON | the complete vendor payload |
 | `state` | (none) | create-only `New` (AlertState); never reset on update |
-| `status` | (none) | create-only `Open`. **Vendor `status` is NOT mapped**: see decisions |
-| `type` | (none) | **NOT mapped**: lands on the platform default "Other / Unknown". See decisions |
+| `status` | `status` | resolveRange picklist map: `inProgress→Investigating, resolved→Closed`; unmapped values (`new`) → Open. In `__fieldsToUpdate`, so every re-pull refreshes it |
+| `type` | `category` | resolveRange picklist map: `malware→Malware`; everything else (MDO alerts are email-security alerts and the seen value is `InitialAccess`) → "Suspicious Email" |
 
 ## Unmapped vendor fields (all preserved in `sourcedata`)
 
 - **Email-specific** (the MDO value-add): `subject`, `p1Sender`/`p2Sender`, `recipientEmailAddress`, `senderIp`, `deliveryAction`, `deliveryLocation`, `antiSpamDirection`, `attachmentsCount`, `urlCount`, `urls[]`, `threats[]`, `threatDetectionMethods[]`, `internetMessageId`, `networkMessageId`, `language`, `receivedDateTime`
-- **Vendor lifecycle**: `status` (resolved / inProgress seen), `classification` (None), `determination`, `remediationStatus`, `remediationStatusDetails`, `resolvedDateTime`, `assignedTo`, `comments[]`
+- **Vendor lifecycle**: `classification` (None), `determination`, `remediationStatus`, `remediationStatusDetails`, `resolvedDateTime`, `assignedTo`, `comments[]`. `status` is mapped (see above); the rest stay here
 - **Entities / evidence**: `userAccount` (`accountName`, `userPrincipalName`, `userSid`, `azureAdUserId`), `ipAddress`, `countryLetterCode`, `roles[]`, `detailedRoles[]`, `primaryAddress`, `upn`
 - **ATT&CK / classification**: `category` (InitialAccess), `categories[]`, `mitreTechniques[]`, `verdict`, `threatDisplayName`, `threatFamilyName`
 - **Navigation / metadata**: `alertWebUrl`, `incidentId`, `incidentWebUrl`, `serviceSource`, `detectionSource`, `detectorId`, `providerAlertId`, `tenantId`, `systemTags[]`, `tags[]`, `customDetails`, `additionalData`
@@ -34,10 +34,18 @@ operation by `connector_fetch()`; Create Record is untouched template output).
 The alerts module on this schema has no columns for any of these; they ride in
 `sourcedata` verbatim.
 
-## Decisions pending
+## Mapping decisions (approved 2026-12-03)
 
-1. **`type`**: `category` = InitialAccess on the stored alerts. MDO alerts are
-   email security alerts, so a static `Phishing`-leaning mapping (or
-   InitialAccess → Other / Unknown) is the decision to make.
-2. **`status`**: vendor status moves (resolved / inProgress) while the SOAR copy
-   stays Open: same trade-off as the other Graph sources.
+1. **`type`** maps from `category`: `Malware` → the `Malware` AlertType item;
+   everything else → `Suspicious Email`, the honest type for an email-security
+   source (the seen value is `InitialAccess`, a MITRE stage name). Implemented as
+   `type_field="category"` + `type_map` with the `Suspicious Email` default;
+   `type` is in `__fieldsToUpdate`, so re-pulls refresh it.
+2. **`status`** follows the vendor alert lifecycle (`resolved` / `inProgress` /
+   `new` seen): `inProgress→Investigating`, `resolved→Closed`, `new→Open`
+   (the unmapped fallback), refreshed on every re-pull. Analyst `state` stays
+   create-only, so triage is never reset. Implemented as `status_field="status"`
+   + `status_map`.
+3. **`sourceId` prefix**: `mdo-` unchanged in value; its implementation moves from
+   the `extra_fields` workaround to the template's first-class
+   `source_id_prefix` spec field.
