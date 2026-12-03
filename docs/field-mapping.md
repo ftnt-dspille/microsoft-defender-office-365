@@ -18,9 +18,9 @@ operation by `connector_fetch()`; Create Record is untouched template output).
 | `severity` | `severity` | resolveRange picklist map: `informational→Low, low→Low, medium→Medium, high→High`; unmapped → Medium. The seeded admin-submission alerts are informational and land Low |
 | `description` | composed | alert id, vendor `status`, `serviceSource` |
 | `sourcedata` | full alert JSON | the complete vendor payload |
-| `state` | — | create-only `New` (AlertState); never reset on update |
-| `status` | — | create-only `Open`. **Vendor `status` is NOT mapped** — see decisions |
-| `type` | — | **NOT mapped** — lands on the platform default "Other / Unknown". See decisions |
+| `state` | (none) | create-only `New` (AlertState); never reset on update |
+| `status` | (none) | create-only `Open`. **Vendor `status` is NOT mapped**: see decisions |
+| `type` | (none) | **NOT mapped**: lands on the platform default "Other / Unknown". See decisions |
 
 ## Unmapped vendor fields (all preserved in `sourcedata`)
 
@@ -40,4 +40,4 @@ The alerts module on this schema has no columns for any of these; they ride in
    email security alerts, so a static `Phishing`-leaning mapping (or
    InitialAccess → Other / Unknown) is the decision to make.
 2. **`status`**: vendor status moves (resolved / inProgress) while the SOAR copy
-   stays Open — same trade-off as the other Graph sources.
+   stays Open: same trade-off as the other Graph sources.
