@@ -25,7 +25,7 @@ FSR_FW_PY ?= $(HOME)/PycharmProjects/fsr-playbook-framework/.venv/bin/python
 FSR_FW_SRC ?=
 PYFSR_SRC ?=
 
-.PHONY: setup test seed live ingestion-spec ingestion-setup ingestion
+.PHONY: setup test seed seed-alert live warm ingestion-spec ingestion-setup ingestion
 
 setup: $(VENV)/.installed
 
@@ -40,6 +40,13 @@ test: setup
 seed: setup
 	@test -n "$(INSTANCE)" || { echo "usage: make seed INSTANCE=<pyfsr-alias>" >&2; exit 2; }
 	$(ENVRUN) env PYFSR_INSTANCE=$(INSTANCE) DEFENDER_PROTECTED_PREFIXES="$(DEFENDER_PROTECTED_PREFIXES)" $(PYTHON) tools/seed_defender.py --instance $(INSTANCE)
+
+# Seeds the tenant data the ingestion proof needs when the tenant generates none on its own:
+# submits the newest lab message as phishing through the connector and (poll) waits for the
+# MDO alert it should raise. Needs ThreatSubmission.ReadWrite.All on the app (lab grant script).
+seed-alert: setup
+	@test -n "$(INSTANCE)" -a -n "$(MODE)" || { echo "usage: make seed-alert INSTANCE=<pyfsr-alias> MODE=submit|poll" >&2; exit 2; }
+	$(ENVRUN) $(PYTHON) tools/seed_mdo_alert.py $(MODE) --instance $(INSTANCE)
 
 live: setup
 	@test -n "$(INSTANCE)" || { echo "usage: make live INSTANCE=<pyfsr-alias>" >&2; exit 2; }

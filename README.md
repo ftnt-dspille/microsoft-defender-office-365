@@ -98,6 +98,12 @@ reason and cannot run C3. Evidence goes to `scratch/ingestion-evidence.json` (gi
 5. Seed alerts. `tools/live_sweep.py mail` sends the standard EICAR and GTUBE test messages to a lab mailbox
    (`scratch/live-params/` holds the mailbox names; `LIVE_PARAMS` overrides the path). Defender for Office 365
    flags them, so the alerts can be read back. The lab tenant held no Office alert at the last run.
+   When the tenant stays silent, generate the alert instead: `make seed-alert INSTANCE=<alias> MODE=submit`
+   submits the newest message in the test user's mailbox as phishing through the connector itself (needs the
+   app role `ThreatSubmission.ReadWrite.All`), and `MODE=poll` waits for the resulting
+   microsoftDefenderForOffice365 alert. An administrator app-only submission is not the documented trigger
+   for the "Email reported by user as malware or phish" alert policy -- if the poll times out, report the
+   message once in Outlook (Report Phish) and run `MODE=poll` again; that path is the documented one.
 6. Offline tests: `make test`. No network is used.
 7. Live runs: `make seed` then `make live` (see Make targets). `make live` records the result in
    `docs/live-record.json`. `tools/live_sweep.py triage` runs the acknowledge or log branch when an Office alert exists.
