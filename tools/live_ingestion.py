@@ -187,7 +187,9 @@ class Harness:
                    expected_new=len(expected_new2), watermark_before=wm1, watermark_after=wm2)
 
         self.check_in_place(by2)
-        self.check_preview(after2, wm2)
+        # Fresh reads: C3's re-pull legitimately advanced the watermark; a stale baseline
+        # here would blame C3's real runs for C4's (non-)movement.
+        self.check_preview(self.alerts(), self.watermark())
 
     def check_in_place(self, by_id: dict[str, list[dict]]) -> None:
         target = next((k for k in by_id if k.startswith(SOURCE_PREFIX)), None)
