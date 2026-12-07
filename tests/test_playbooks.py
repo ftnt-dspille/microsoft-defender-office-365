@@ -16,7 +16,11 @@ CONNECTOR = "microsoft-defender-office-365-v2"
 
 
 def _playbooks():
-    return yaml.safe_load(YAML_PATH.read_text())["playbooks"]
+    """Hand-written playbooks. The generated per-operation samples ("<Label>: <Operation>") carry no
+    mock_result and are not part of these checks."""
+    label = json.loads((REPO / "info.json").read_text())["label"]
+    return [pb for pb in yaml.safe_load(YAML_PATH.read_text())["playbooks"]
+            if not pb["name"].startswith(label + ": ")]
 
 
 def _connector_steps():

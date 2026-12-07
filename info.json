@@ -1,7 +1,7 @@
 {
   "name": "microsoft-defender-office-365-v2",
   "label": "Microsoft Defender for Office 365 v2",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Microsoft Defender for Office 365 alerts through Microsoft Graph (security alerts_v2): list alerts filtered by service, status, severity, classification, determination or time; read one alert; update its status, classification, determination or owner; and a pass-through for any Graph call. Application-only (client credentials): the app needs SecurityAlert.Read.All (SecurityAlert.ReadWrite.All to update) with admin consent. Replaces the 1.1.0 connector, which had no typed contract and no pass-through.",
   "publisher": "Fortinet",
   "cs_approved": true,

@@ -9,7 +9,7 @@
 #
 # connectors: microsoft-defender-office-365-v2 (config: the default configuration)
 
-collection: SOC Use Cases - Defender for Office 365 v2 (lab)
+collection: Sample - Microsoft Defender for Office 365 v2 - 2.0.3
 description: >-
   Office alert triage for the Microsoft Defender for Office 365 connector (2.0.0, Microsoft Graph alerts_v2):
   list new Office alerts, take the most recent one, and acknowledge it (In Progress, assigned to the
@@ -123,3 +123,107 @@ playbooks:
 
   - name: Done
     type: end
+
+- name: "Microsoft Defender for Office 365 v2: Get Alert"
+  description: >-
+    Runs the Get Alert operation of the Microsoft Defender for Office 365 v2 connector and returns a readable
+    summary. Inputs: alert_id. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [alert_id]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Defender for Office 365 v2: Get Alert"
+      inputVariables:
+        - {name: alert_id, type: string, label: "Alert"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-defender-office-365-v2
+      operation: get_alert
+      params:
+        alert_id: "{{ vars.input.params.alert_id }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Get Alert result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Defender for Office 365 v2: Execute Graph Request"
+  description: >-
+    Runs the Execute Graph Request operation of the Microsoft Defender for Office 365 v2 connector and returns a readable
+    summary. Inputs: endpoint, query_params. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs. This sample sends method = GET (fixed; the fields for that value are the inputs).
+  is_active: true
+  parameters: [endpoint, query_params]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Defender for Office 365 v2: Execute Graph Request"
+      inputVariables:
+        - {name: endpoint, type: string, label: "Endpoint"}
+        - {name: query_params, type: string, label: "Query Parameters (JSON)"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-defender-office-365-v2
+      operation: execute_api_request
+      params:
+        method: "GET"
+        endpoint: "{{ vars.input.params.endpoint }}"
+        query_params: "{{ vars.input.params.query_params }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Execute Graph Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Defender for Office 365 v2: Health Check"
+  description: >-
+    Runs the Health Check operation of the Microsoft Defender for Office 365 v2 connector and returns a readable
+    summary. Inputs: none. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: []
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Defender for Office 365 v2: Health Check"
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-defender-office-365-v2
+      operation: health_check
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Health Check result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end

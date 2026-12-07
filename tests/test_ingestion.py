@@ -22,7 +22,7 @@ from dfo_v2.typed.models import ListAlertsIn
 INGESTION_YAML = REPO / "playbooks" / "ingestion.yaml"
 PLAYBOOKS_JSON = REPO / "playbooks" / "playbooks.json"
 CONNECTOR = "microsoft-defender-office-365-v2"
-INGEST_COLLECTION = "Sample - Microsoft Defender for Office 365 v2 Ingestion - 2.0.2"
+INGEST_COLLECTION = "Sample - Microsoft Defender for Office 365 v2 Ingestion - %s" % json.loads((REPO / "info.json").read_text())["version"]
 INIT = ">> Microsoft Defender for Office 365 v2 > Init Macros"
 FETCH = "> Microsoft Defender for Office 365 v2 > Fetch"
 INGEST = "Microsoft Defender for Office 365 v2 > Ingest"
