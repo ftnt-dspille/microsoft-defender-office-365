@@ -1,0 +1,42 @@
+{
+  "name": "list_alert_choices err-403 step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "47551669-0a07-59c4-a2ae-5bde1c1f0789"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3598,
+      "ext_expires_in": 3598,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_alert_choices",
+      "case": "err-403",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=feae39ad-7da2-523f-84c3-555920371530&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      }
+    }
+  },
+  "scenarioName": "list_alert_choices--err-403",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

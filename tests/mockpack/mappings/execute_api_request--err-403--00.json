@@ -1,0 +1,80 @@
+{
+  "name": "execute_api_request err-403 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "c9d96364-d15f-5bbc-ad61-ad2b4f954987"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=feae39ad-7da2-523f-84c3-555920371530&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "feae39ad-7da2-523f-84c3-555920371530",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "token_scope": "https://graph.microsoft.com/.default",
+          "expires_on": 1797613218.735988
+        },
+        "params": {
+          "method": "GET",
+          "endpoint": "/security/alerts_v2",
+          "query_params": {
+            "$top": 2
+          }
+        },
+        "variant": "403",
+        "data_class": "tenant",
+        "note": "App registration without any Graph application role: Missing application roles",
+        "result": {
+          "status_code": 403,
+          "ok": false,
+          "body": {
+            "error": {
+              "code": "Forbidden",
+              "message": "Missing application roles. API required roles: SecurityAlert.Read.All,SecurityAlert.ReadWrite.All,SecurityIncident.Read.All,SecurityIncident.ReadWrite.All, application roles: .",
+              "innerError": {
+                "date": "1970-01-01T00:00:00",
+                "request-id": "55281a71-d5e6-5a4a-bfa6-becc74b5376b",
+                "client-request-id": "55281a71-d5e6-5a4a-bfa6-becc74b5376b"
+              }
+            }
+          }
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--err-403",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

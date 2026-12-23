@@ -1,0 +1,48 @@
+{
+  "name": "update_alert err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/v1.0/security/alerts_v2/f75f9ed1-10d2-5e5c-beaf-11ce0c69ea20_1"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "6458c4ee-12bc-59ec-b266-303735a5f066",
+      "client-request-id": "6458c4ee-12bc-59ec-b266-303735a5f066"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ResourceNotFound",
+        "message": "Alert f75f9ed1-10d2-5e5c-beaf-11ce0c69ea20_1 was not found",
+        "innerError": {
+          "date": "1970-01-01T16:00:07",
+          "request-id": "6458c4ee-12bc-59ec-b266-303735a5f066",
+          "client-request-id": "6458c4ee-12bc-59ec-b266-303735a5f066"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_alert",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"status\": \"resolved\"}"
+      }
+    }
+  },
+  "scenarioName": "update_alert--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

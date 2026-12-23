@@ -9,7 +9,7 @@
 #
 # connectors: microsoft-defender-office-365-v2 (config: the default configuration)
 
-collection: Sample - Microsoft Defender for Office 365 v2 - 2.0.3
+collection: Sample - Microsoft Defender for Office 365 v2 - 2.0.4
 description: >-
   Office alert triage for the Microsoft Defender for Office 365 connector (2.0.0, Microsoft Graph alerts_v2):
   list new Office alerts, take the most recent one, and acknowledge it (In Progress, assigned to the

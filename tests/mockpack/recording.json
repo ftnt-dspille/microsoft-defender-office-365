@@ -1,0 +1,309 @@
+{
+  "cases": [
+    {
+      "operation": "health_check",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {}
+    },
+    {
+      "operation": "list_alert_choices",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {}
+    },
+    {
+      "operation": "list_alerts",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "top": 5
+      }
+    },
+    {
+      "operation": "get_alert",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "alert_id": "$env:MP_ALERT_ID"
+      }
+    },
+    {
+      "operation": "update_alert",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "alert_id": "$env:MP_ALERT_ID",
+        "status": "resolved"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "da74e8674f-2bc1-53e2-a037-253251fdaeb5_1"
+      ],
+      "note": "No-op write: sets the status the alert already has"
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "method": "GET",
+        "endpoint": "/security/alerts_v2",
+        "query_params": {
+          "$top": 2
+        }
+      }
+    },
+    {
+      "operation": "list_alerts",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "top": 5,
+        "severity": "high",
+        "status": "new"
+      }
+    },
+    {
+      "operation": "list_alerts",
+      "case": "ok-paged",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "top": 1
+      }
+    },
+    {
+      "operation": "list_alerts",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "top": 5,
+        "odata_filter": "notAField eq 'x'"
+      },
+      "note": "Invalid OData filter"
+    },
+    {
+      "operation": "get_alert",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "alert_id": "da00000000-0000-0000-0000-000000000000_1"
+      }
+    },
+    {
+      "operation": "update_alert",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "alert_id": "da00000000-0000-0000-0000-000000000000_1",
+        "status": "resolved"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "da00000000-0000-0000-0000-000000000000_1"
+      ],
+      "note": "Update of an alert id that does not exist"
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "method": "GET",
+        "endpoint": "/security/alerts_v2/da00000000-0000-0000-0000-000000000000_1"
+      }
+    },
+    {
+      "operation": "health_check",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {},
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "health_check",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {},
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration without any Graph application role: Missing application roles"
+    },
+    {
+      "operation": "list_alert_choices",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {},
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "list_alert_choices",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {},
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration without any Graph application role: Missing application roles"
+    },
+    {
+      "operation": "list_alerts",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "top": 5
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "list_alerts",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "top": 5
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration without any Graph application role: Missing application roles"
+    },
+    {
+      "operation": "get_alert",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "alert_id": "$env:MP_ALERT_ID"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_alert",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "alert_id": "$env:MP_ALERT_ID"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration without any Graph application role: Missing application roles"
+    },
+    {
+      "operation": "update_alert",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "alert_id": "$env:MP_ALERT_ID",
+        "status": "resolved"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "da74e8674f-2bc1-53e2-a037-253251fdaeb5_1"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "update_alert",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "alert_id": "$env:MP_ALERT_ID",
+        "status": "resolved"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "da74e8674f-2bc1-53e2-a037-253251fdaeb5_1"
+      ],
+      "note": "App registration without any Graph application role: Missing application roles"
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "method": "GET",
+        "endpoint": "/security/alerts_v2",
+        "query_params": {
+          "$top": 2
+        }
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "method": "GET",
+        "endpoint": "/security/alerts_v2",
+        "query_params": {
+          "$top": 2
+        }
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration without any Graph application role: Missing application roles"
+    }
+  ],
+  "connector_config": {
+    "tenant_id": "$env:M365_TENANT_ID",
+    "client_id": "$env:M365_CLIENT_ID",
+    "client_secret": "$env:M365_CLIENT_SECRET",
+    "verify_ssl": true,
+    "timeout": 60
+  },
+  "data_class": "tenant"
+}

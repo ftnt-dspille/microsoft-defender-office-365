@@ -113,3 +113,5 @@ reason and cannot run C3. Evidence goes to `scratch/ingestion-evidence.json` (gi
    log branches were not proven: EICAR and GTUBE test mail did not produce an Office alert in the lab, so those branches
    have no live run. Do not ship them as proven. The live harness checks each call's status, not its output, so
    the output checks of the earlier sweep (classification read-back, alert id match) are not repeated by `make live`.
+
+The exact permission each operation needs, with the requests it makes: [docs/permissions.md](docs/permissions.md).

@@ -1,7 +1,7 @@
 {
   "name": "microsoft-defender-office-365-v2",
   "label": "Microsoft Defender for Office 365 v2",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "description": "Microsoft Defender for Office 365 alerts through Microsoft Graph (security alerts_v2): list alerts filtered by service, status, severity, classification, determination or time; read one alert; update its status, classification, determination or owner; and a pass-through for any Graph call. Application-only (client credentials): the app needs SecurityAlert.Read.All (SecurityAlert.ReadWrite.All to update) with admin consent. Replaces the 1.1.0 connector, which had no typed contract and no pass-through.",
   "publisher": "Fortinet",
   "cs_approved": true,
@@ -36,6 +36,28 @@
         "type": "password",
         "required": true,
         "description": "Client secret of the app registration (Certificates & secrets)."
+      },
+      {
+        "title": "Authority Base URL (override)",
+        "name": "auth_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests."
+      },
+      {
+        "title": "API Base URL (override)",
+        "name": "api_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Microsoft Graph URL without the version path, for example https://graph.microsoft.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Microsoft Graph URL without the version path, for example https://graph.microsoft.com. Leave empty for the real service; set to a mock server for demos and tests."
       },
       {
         "name": "verify_ssl",

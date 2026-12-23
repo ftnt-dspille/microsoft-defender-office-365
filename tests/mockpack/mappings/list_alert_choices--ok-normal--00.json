@@ -1,0 +1,110 @@
+{
+  "name": "list_alert_choices ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "00713f55-befa-53fa-af30-b0e4ea278f33"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_alert_choices",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "token_scope": "https://graph.microsoft.com/.default",
+          "expires_on": 1797613198.338112
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          "'EICAR_Test_File' malware was prevented [66e63e8f-13cc-59fe-be2d-4bfc8c8ad888_1]",
+          "Admin confirmed user compromised [adc48be98d2eebd0680a0886d4632c4fda9a046579]",
+          "Admin confirmed user compromised [ad16b11e0269bcb842a60fdd56e27eda134be31de6]",
+          "Admin confirmed user compromised [ad3086aca3fef68ebaaa3ec03b5932fc35d15c7e92]",
+          "Admin confirmed user compromised [ad884e3fc846c6b28ff979e27047f73bba2df21fd2]",
+          "Admin confirmed user compromised [adea274941a691c4adb2d86c5f6c8ed7d0890373e5]",
+          "Admin confirmed user compromised [ada0a0aeff8a5f4678d6c1a0adffb2964688aac09a]",
+          "Admin confirmed user compromised [adb534e235a2287fa941191ff11119ca51742b4e03]",
+          "Admin confirmed user compromised [ade1d1ecac9b2c0ed3879428ac48159027e0ff945d]",
+          "Admin confirmed user compromised [ad8fab6884876aa46267471b4b18ab9207bd6e6844]",
+          "Admin confirmed user compromised [ad221cf7d3086ab64c294b0d603a88edc613efd0d7]",
+          "Admin confirmed user compromised [ada3596b91d68faeb8aaadc218d5631d9abe0adc17]",
+          "Admin confirmed user compromised [ad91697866919fec0e1baa41779057fadfe75865c9]",
+          "Admin confirmed user compromised [ad3012171b2f424900de35a7dd07b5fa270eb37f19]",
+          "Admin confirmed user compromised [adc7c62e239138f797fb4b10b5e1f95a0a63ba4a06]",
+          "Admin confirmed user compromised [addc35aedbd52395cbe163060d4d213dd48f599054]",
+          "Sentinel example: failed sign-ins from a placeholder address [1b9038ea-1209-5845-92f0-07407ef1fae2]",
+          "Sentinel example: failed sign-ins from a placeholder address [810afaa1-7124-593d-b110-a2df76121598]",
+          "Admin confirmed user compromised [ad95e109b3b3e288dccf072454885ec3403ad50c0b]",
+          "Sentinel example: failed sign-ins from a placeholder address [f6d3a1dc-22e6-5d80-b72d-c4322030e189]",
+          "Sentinel example: failed sign-ins from a placeholder address [8f7661f7-fb01-5ab2-8f54-f272da916a6f]",
+          "Admin confirmed user compromised [adde55a3bb44f29c79183ce09df8eec17e2efdca1b]",
+          "Sentinel example: failed sign-ins from a placeholder address [c1965de5-a941-5a6f-b89a-0a6524b4e6df]",
+          "Admin confirmed user compromised [adc5b2c8bdde218be804178a45925759e27bb646bb]",
+          "Sentinel example: failed sign-ins from a placeholder address [e56021fe-9538-57a7-8d43-40f036af9f89]",
+          "Sentinel example: failed sign-ins from a placeholder address [14cd5eb5-2e4a-5c8d-ade1-baa5262d3789]",
+          "Sentinel example: failed sign-ins from a placeholder address [07243283-522f-5541-baea-8d354c0c2d0a]",
+          "Sentinel example: failed sign-ins from a placeholder address [599769df-0364-5327-926f-185f5f794c82]",
+          "Sentinel example: failed sign-ins from a placeholder address [9ce02df0-11bb-581f-9e2f-69df083799f8]",
+          "Sentinel example: failed sign-ins from a placeholder address [ee43eb25-7f01-572c-9913-ea9c9f05a925]",
+          "Sentinel example: failed sign-ins from a placeholder address [ae1e8d7f-b51c-5b50-8795-f388d453d13f]",
+          "Admin confirmed user compromised [ad13c197cda2bf5a87308518c842a6d54908471c97]",
+          "Admin confirmed user compromised [adfa58dab73ae6de31dcccc379d391e16af6607c2e]",
+          "Admin confirmed user compromised [ad0f3493c2c741ef70c11a8cac0bffe7b378ff6dc2]",
+          "Admin confirmed user compromised [adaf551a23949c8b2a9c2a1737043586f8a37d862f]",
+          "Admin confirmed user compromised [ad473154ff95b0ed88d527f43b3c1fdd3055478517]",
+          "Admin confirmed user compromised [ad6b8c6c6d8cd71d9f7cbf293f81f1dd962b0d84f8]",
+          "Admin Submission Result Completed [d87ce990-ea76-51c2-8301-a26eebb2d8c4]",
+          "Admin Submission Result Completed [9a517940-f9b7-5d67-812f-7b157b70ed57]",
+          "Admin Submission Result Completed [06c235d4-cd70-510c-a0b0-1fdbf7a287b7]",
+          "Admin confirmed user compromised [adf5d06825622d7dbb154644c694cd5cdc559273de]",
+          "Admin confirmed user compromised [ad78dcbd39e98421caa9156d9c0dc707341c6f1aa9]",
+          "Admin Submission Result Completed [d012dc6f-52ca-5fa9-8b3b-a7ff6fe9e4d0]",
+          "Admin Submission Result Completed [27be8d2f-dac1-5d2e-9d16-1bb975f1a4df]",
+          "Admin Submission Result Completed [17765214-fa63-5fc5-badc-55df74ed0037]",
+          "Admin Submission Result Completed [d44ab6d0-8628-566e-9f3d-c6bd52c2b8b1]",
+          "Admin Submission Result Completed [c0b95285-4b0e-54fc-b06b-79d20531cf23]",
+          "Admin confirmed user compromised [ad92d59dafb3fe052dc836338556801b0a4d7c77be]",
+          "Admin confirmed user compromised [ad573b8c34004ce322fa005934a0bbfc8363bc0841]"
+        ],
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "list_alert_choices--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

@@ -1,0 +1,77 @@
+{
+  "name": "execute_api_request err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "90f10398-47c6-5dfc-8897-3130c049fd5f"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "token_scope": "https://graph.microsoft.com/.default",
+          "expires_on": 1797613206.782732
+        },
+        "params": {
+          "method": "GET",
+          "endpoint": "/security/alerts_v2/f75f9ed1-10d2-5e5c-beaf-11ce0c69ea20_1"
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "status_code": 404,
+          "ok": false,
+          "body": {
+            "error": {
+              "code": "ResourceNotFound",
+              "message": "Alert f75f9ed1-10d2-5e5c-beaf-11ce0c69ea20_1 was not found",
+              "innerError": {
+                "date": "1970-01-01T00:00:00",
+                "request-id": "a31cfede-0220-5c3d-a98f-e1e77de0eb68",
+                "client-request-id": "a31cfede-0220-5c3d-a98f-e1e77de0eb68"
+              }
+            }
+          }
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--err-404",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

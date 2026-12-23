@@ -1,0 +1,66 @@
+{
+  "name": "update_alert err-403 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "499d009f-fef8-51b7-8b67-33f88ef3e4e1"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_alert",
+      "case": "err-403",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=feae39ad-7da2-523f-84c3-555920371530&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "feae39ad-7da2-523f-84c3-555920371530",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "token_scope": "https://graph.microsoft.com/.default",
+          "expires_on": 1797613216.7065291
+        },
+        "params": {
+          "alert_id": "66e63e8f-13cc-59fe-be2d-4bfc8c8ad888_1",
+          "status": "resolved"
+        },
+        "variant": "403",
+        "data_class": "tenant",
+        "note": "App registration without any Graph application role: Missing application roles",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Graph 403 Forbidden: Missing application roles. API required roles: SecurityAlert.ReadWrite.All,SecurityIncident.ReadWrite.All, application roles: ."
+        }
+      }
+    }
+  },
+  "scenarioName": "update_alert--err-403",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

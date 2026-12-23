@@ -23,11 +23,11 @@ MAX_PAGES = 50
 MAX_RETRIES = 3
 
 
-def graph_base() -> str:
-    return auth.GRAPH_BASE
+def graph_base(config: dict | None = None) -> str:
+    return auth.graph_base_for(config)
 
 
-def resolve_url(path_or_url: str) -> str:
+def resolve_url(path_or_url: str, config: dict | None = None) -> str:
     """A full Graph URL, or a path under /v1.0. Any other host is refused."""
     text = str(path_or_url or '').strip()
     if not text:
@@ -35,8 +35,8 @@ def resolve_url(path_or_url: str) -> str:
     if text.startswith('http://') or text.startswith('https://'):
         url = text
     else:
-        url = graph_base() + ('' if text.startswith('/') else '/') + text
-    base = urlparse(graph_base())
+        url = graph_base(config) + ('' if text.startswith('/') else '/') + text
+    base = urlparse(graph_base(config))
     parsed = urlparse(url)
     if parsed.netloc != base.netloc or parsed.scheme != base.scheme:
         raise ConnectorError('Refusing to call a host other than Microsoft Graph ({0})'.format(parsed.netloc))
@@ -84,7 +84,7 @@ class GraphClient:
         return {'Authorization': 'Bearer ' + token, 'Accept': 'application/json'}
 
     def send(self, method: str, path_or_url: str, *, params=None, json_body=None) -> requests.Response:
-        url = resolve_url(path_or_url)
+        url = resolve_url(path_or_url, self.config)
         refreshed = False
         attempt = 0
         while True:

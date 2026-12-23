@@ -1,5 +1,9 @@
 # Release notes
 
+## 2.0.4
+
+- Optional base-URL override fields (leave empty for the real service; set to a mock server for demos and tests). With the fields empty nothing changes.
+
 ## 2.0.3
 
 Sample playbooks now cover every operation: 3 per-operation playbooks were added beside the existing use-case playbooks. Each one takes its operation's parameters as typed inputs, makes one connector call and returns a summary. Operations whose fields depend on a type are pinned to their first type in the sample. The sample collection is renamed to "Sample - Microsoft Defender for Office 365 v2 - 2.0.3".

@@ -1,0 +1,58 @@
+{
+  "name": "list_alerts err-400 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/alerts_v2",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "(notAField eq 'x')"
+      },
+      "$top": {
+        "equalTo": "5"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "500e53dd-1c26-5a1e-b5d5-37d3e539efa7",
+      "client-request-id": "500e53dd-1c26-5a1e-b5d5-37d3e539efa7"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "BadRequest",
+        "message": "Invalid filter clause: Could not find a property named 'notAField' on type 'microsoft.graph.security.alert'.",
+        "innerError": {
+          "date": "1970-01-01T16:00:05",
+          "request-id": "500e53dd-1c26-5a1e-b5d5-37d3e539efa7",
+          "client-request-id": "500e53dd-1c26-5a1e-b5d5-37d3e539efa7"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_alerts",
+      "case": "err-400",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "(notAField eq 'x')",
+          "$top": "5"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_alerts--err-400",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}
