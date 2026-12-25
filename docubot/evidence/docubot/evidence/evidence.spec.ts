@@ -12,7 +12,7 @@ const C = {
   alertUuid: 'bee0bf50-b568-4bdd-ac3b-29a01beff832',
   alertProof: 'mdo-fa490a00cb',
   runName: 'Defender O365 - Office alert triage',
-  runPk: '538795',
+  runPk: '720342',
   runExpect: 'Office alert triage',
   outputSteps: ['Find Office Alerts'],
 };
